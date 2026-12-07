@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>未鏡室 WEI JING SHI｜人生未竟，視角未盡，仍有可拾之頁</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            DEFAULT: '#F5F0E8',
+                            light: '#F5F0E8',
+                            deep: '#F5F0E8',
+                        },
+                        oat: {
+                            DEFAULT: '#76563F',
+                            light: '#76563F',
+                            dark: '#76563F',
+                        },
+                        rose: {
+                            DEFAULT: '#B79A9C', // 塔羅專屬色
+                            light: '#D3BEC0',
+                            dark: '#9A7B7D',
+                        },
+                        sage: {
+                            DEFAULT: '#A7AD9D', // 雷諾曼專屬色
+                            light: '#C4C9BC',
+                            dark: '#888F7D',
+                        },
+                        coffee: {
+                            DEFAULT: '#76563F',
+                            dark: '#76563F',
+                            light: '#76563F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F0E8;
+            color: #76563F;
+            font-family: 'Noto Serif TC', serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.26;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.16'/%3E%3C/svg%3E");
+        }
+
+        .mirror-frame {
+            box-shadow: 0 10px 28px -14px rgba(110, 80, 58, 0.12);
+        }
+
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.34, 1.45, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.85rem;
+            overflow: hidden;
+        }
+
+        .card-front {
+            transform: rotateY(180deg);
+            background-color: #F5F0E8;
+            border: 1.5px solid #76563F;
+        }
+
+        /* 塔羅牌背：霧玫瑰 #B79A9C */
+        .card-back-tarot {
+            background-color: #B79A9C;
+            color: #F5F0E8;
+            border: 1.5px solid #9A7B7D;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(245, 240, 232, 0.25) 0%, transparent 72%),
+                repeating-linear-gradient(45deg, rgba(245, 240, 232, 0.08) 0px, rgba(245, 240, 232, 0.08) 1px, transparent 1px, transparent 10px),
+                repeating-linear-gradient(-45deg, rgba(245, 240, 232, 0.08) 0px, rgba(245, 240, 232, 0.08) 1px, transparent 1px, transparent 10px);
+        }
+
+        /* 雷諾曼牌背：鼠尾草綠 #A7AD9D */
+        .card-back-lenormand {
+            background-color: #A7AD9D;
+            color: #F5F0E8;
+            border: 1.5px solid #888F7D;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(245, 240, 232, 0.25) 0%, transparent 72%),
+                repeating-linear-gradient(45deg, rgba(245, 240, 232, 0.08) 0px, rgba(245, 240, 232, 0.08) 1px, transparent 1px, transparent 10px),
+                repeating-linear-gradient(-45deg, rgba(245, 240, 232, 0.08) 0px, rgba(245, 240, 232, 0.08) 1px, transparent 1px, transparent 10px);
+        }
+
+        /* 塔羅牌背：霧玫瑰 #B79A9C */
+        .card-back-tarot {
+            background-color: #B79A9C;
+            color: #F8F3EB;
+            border: 1.5px solid #9A7B7D;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(248, 243, 235, 0.25) 0%, transparent 72%),
+                repeating-linear-gradient(45deg, rgba(248, 243, 235, 0.08) 0px, rgba(248, 243, 235, 0.08) 1px, transparent 1px, transparent 10px),
+                repeating-linear-gradient(-45deg, rgba(248, 243, 235, 0.08) 0px, rgba(248, 243, 235, 0.08) 1px, transparent 1px, transparent 10px);
+        }
+
+        /* 雷諾曼牌背：鼠尾草綠 #A7AD9D */
+        .card-back-lenormand {
+            background-color: #A7AD9D;
+            color: #F8F3EB;
+            border: 1.5px solid #888F7D;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(248, 243, 235, 0.25) 0%, transparent 72%),
+                repeating-linear-gradient(45deg, rgba(248, 243, 235, 0.08) 0px, rgba(248, 243, 235, 0.08) 1px, transparent 1px, transparent 10px),
+                repeating-linear-gradient(-45deg, rgba(248, 243, 235, 0.08) 0px, rgba(248, 243, 235, 0.08) 1px, transparent 1px, transparent 10px);
+        }
+
+        .reversed-art {
+            transform: rotate(180deg);
+        }
+
+        /* 原圖自動去背融合（將淺米白底色融入 #F5F0E8 背景） */
+        .logo-blend {
+            mix-blend-mode: multiply;
+            filter: contrast(1.06);
+        }
+
+        .view-section {
+            animation: fadeIn 0.45s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F0E8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #76563F;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="selection:bg-rose/30 selection:text-coffee-dark">
+
+    <!-- 頂部極簡導航列 -->
+    <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: rgba(245, 240, 232, 0.94); border-color: #76563F;">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- 左側：未鏡室小圓標 Logo（使用原圖裁切月窗圖騰、自動去背、不顯示文字） -->
+            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group">
+                <div class="w-10 h-10 rounded-full border border-oat bg-cream-light flex items-center justify-center shadow-sm group-hover:border-coffee transition-colors overflow-hidden relative">
+                    <img src="logo.png" alt="未鏡室標誌"
+                        class="w-full h-full object-cover object-top scale-[1.35] translate-y-[4%] logo-blend"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display:none;" class="w-full h-full items-center justify-center text-xs font-bold text-coffee">未</span>
+                </div>
+                <div>
+                    <span class="text-base sm:text-lg font-bold tracking-[0.22em] text-coffee block leading-tight">未鏡室</span>
+                    <span class="font-display text-[9px] sm:text-[10px] tracking-[0.28em] text-coffee-light uppercase block font-semibold">WEI JING SHI</span>
+                </div>
+            </button>
+
+            <!-- 右側導航切換按鈕 -->
+            <div class="flex items-center gap-1 sm:gap-2">
+                <nav class="hidden md:flex items-center gap-1">
+                    <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-lg text-sm tracking-wider transition-all">首頁</button>
+                    <button type="button" data-nav="draw" onclick="navigateTo('draw')" class="nav-link px-3.5 py-2 rounded-lg text-sm tracking-wider transition-all">線上抽牌</button>
+                    <button type="button" data-nav="reading" onclick="navigateTo('reading')" class="nav-link px-3.5 py-2 rounded-lg text-sm tracking-wider transition-all">真人占卜</button>
+                    <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link px-3.5 py-2 rounded-lg text-sm tracking-wider transition-all">關於未鏡室</button>
+                </nav>
+
+                <button type="button" onclick="openHistoryModal()"
+                    class="px-3 py-1.5 rounded-lg bg-cream-light hover:bg-cream-deep border border-oat text-coffee text-xs font-medium tracking-wider transition-colors flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+                    <span>歷史紀錄</span>
+                </button>
+
+                <button type="button" onclick="toggleMobileMenu()" aria-label="開啟選單"
+                    class="md:hidden p-2 rounded-lg border border-oat bg-cream-light text-coffee hover:bg-cream-deep transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版下拉導航 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-light border-b border-oat px-4 py-3 space-y-1.5 shadow-lg">
+            <button type="button" data-nav="home" onclick="navigateTo('home')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm tracking-wider">首頁｜未鏡室空間入口</button>
+            <button type="button" data-nav="draw" onclick="navigateTo('draw')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm tracking-wider">線上抽牌｜塔羅牌組與雷諾曼牌組</button>
+            <button type="button" data-nav="reading" onclick="navigateTo('reading')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm tracking-wider">真人占卜｜一對一預約與方案</button>
+            <button type="button" data-nav="about" onclick="navigateTo('about')" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm tracking-wider">關於未鏡室｜品牌故事與理念</button>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-[calc(100vh-170px)]">
+
+        <!-- =========================================================
+             1. 首頁 (HOME)：保留原本三步驟卡片 ＋ 「不知道怎麼問？」入口
+             ========================================================= -->
+        <section id="view-home" class="view-section space-y-12">
+            <div class="bg-cream-light rounded-3xl p-8 sm:p-14 mirror-frame text-center relative overflow-hidden">
+                <span class="absolute top-6 left-7 text-oat text-sm select-none">✦</span>
+                <span class="absolute top-6 right-7 text-oat text-sm select-none">✦</span>
+                <span class="absolute bottom-6 left-7 text-sage text-xs select-none">✧</span>
+                <span class="absolute bottom-6 right-7 text-sage text-xs select-none">✧</span>
+
+                <div class="max-w-xl mx-auto space-y-7 relative z-10">
+                    <!-- 經典未鏡室月窗主標誌（直接讀取同資料夾原圖 logo.png 並自動去背融合） -->
+                    <div class="mx-auto w-56 sm:w-64 select-none">
+                        <img src="logo.png" alt="未鏡室 WEI JING SHI 標誌"
+                            class="w-full h-auto mx-auto logo-blend"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div style="display:none;" class="py-6 px-4 rounded-2xl border border-dashed border-oat text-center space-y-2">
+                            <p class="text-2xl font-bold tracking-[0.25em] text-coffee">未鏡室</p>
+                            <p class="font-display text-xs tracking-[0.3em] text-coffee">WEI JING SHI</p>
+                            <p class="text-[11px] font-sans text-coffee/80 pt-1">請將你的標誌圖片命名為 <strong>logo.png</strong> 並與 index.html 放在同一個資料夾，即可自動去背顯示原圖</p>
+                        </div>
+                    </div>
+
+                    <!-- 品牌標語 -->
+                    <div class="space-y-4">
+                        <h1 class="text-xl sm:text-2xl md:text-[26px] font-bold tracking-[0.18em] leading-relaxed" style="color: #76563F;">
+                            「人生未竟，視角未盡，仍有可拾之頁。」
+                        </h1>
+                        <div class="pt-1 space-y-2 max-w-md mx-auto">
+                            <h2 class="text-sm sm:text-base font-bold tracking-[0.2em]" style="color: #76563F;">開始你的探索</h2>
+                            <p class="font-sans text-xs sm:text-sm leading-loose" style="color: #76563F;">
+                                在開始之前，可以先停下來，想想最近讓你在意的事情。<br>
+                                不需要急著找到答案，也不用擔心問題是否問得夠好。<br>
+                                試著把注意力放回自己，從你真正想了解的事情開始。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 兩個核心入口按鈕 -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto">
+                        <button type="button" onclick="navigateTo('draw')"
+                            class="w-full sm:w-1/2 py-3.5 px-6 rounded-xl bg-coffee hover:bg-coffee-dark text-cream font-medium text-sm tracking-[0.2em] shadow-md transition-all">
+                            進入線上抽牌
+                        </button>
+                        <button type="button" onclick="navigateTo('about')"
+                            class="w-full sm:w-1/2 py-3.5 px-6 rounded-xl bg-cream-light hover:bg-cream-deep text-coffee border border-oat hover:border-coffee font-medium text-sm tracking-[0.2em] transition-all">
+                            關於未鏡室
+                        </button>
+                    </div>
+
+                    <!-- 首頁不知道怎麼問引導按鈕 -->
+                    <div class="pt-1">
+                        <button type="button" onclick="openGuidedExplorerModal()"
+                            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-sans underline underline-offset-4 transition-colors"
+                            style="color: #76563F;">
+                            <span>不知道怎麼問？讓未鏡室陪你整理探索方向</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 簡潔三步驟儀式說明（保留原本版面） -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="rounded-2xl p-6 space-y-2 text-center shadow-sm" style="background-color: #F5F0E8; color: #76563F;">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full font-display text-xs font-semibold tracking-widest" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">STEP 01</span>
+                    <h3 class="text-base font-bold tracking-wider" style="color: #76563F;">靜心默念所問</h3>
+                    <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                        選擇塔羅牌組或雷諾曼牌組，寫下此刻想釐清的困惑，或透過引導整理方向。
+                    </p>
+                </div>
+                <div class="rounded-2xl p-6 space-y-2 text-center shadow-sm" style="background-color: #F5F0E8; color: #76563F;">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full font-display text-xs font-semibold tracking-widest" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">STEP 02</span>
+                    <h3 class="text-base font-bold tracking-wider" style="color: #76563F;">直覺洗牌與翻閱</h3>
+                    <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                        經歷兩次靜心洗牌與扇形選牌，翻開屬於當下的鏡面微光訊息。
+                    </p>
+                </div>
+                <div class="rounded-2xl p-6 space-y-2 text-center shadow-sm" style="background-color: #F5F0E8; color: #76563F;">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full font-display text-xs font-semibold tracking-widest" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">STEP 03</span>
+                    <h3 class="text-base font-bold tracking-wider" style="color: #76563F;">深度真人對話</h3>
+                    <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                        若想針對複雜脈絡進一步梳理，可一鍵帶入抽牌紀錄，預約一對一真人占卜。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. 真人占卜 (READING)：四大服務分類與最新收費價格
+             ========================================================= -->
+        <section id="view-reading" class="view-section hidden space-y-10" style="background-color: #F5F0E8; color: #76563F;">
+            <div class="text-center space-y-3 max-w-xl mx-auto">
+                <span class="font-display text-xs tracking-[0.26em] uppercase" style="color: #76563F;">PERSONAL CONSULTATION</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[0.18em]" style="color: #76563F;">真人占卜</h2>
+                <div class="text-xs sm:text-sm font-sans leading-loose space-y-1" style="color: #76563F;">
+                    <p>有些問題，值得花一點時間好好聊聊。</p>
+                    <p>透過一對一的占卜，陪你梳理目前的狀態、探索內心的想法，從不同角度看見問題，也找到更適合自己的方向。</p>
+                    <p class="font-medium pt-0.5">每一次占卜，都是一段認識自己的過程。</p>
+                </div>
+            </div>
+
+            <!-- 三大服務項目與收費方案（橫式長條狀卡片依序往下排列） -->
+            <div class="space-y-5">
+                <!-- 01｜一般題數制｜文字占卜 -->
+                <div class="rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm" style="background-color: #F5F0E8; color: #76563F;">
+                    <div class="space-y-3.5 flex-grow">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs font-sans px-2.5 py-1 rounded-full" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">01｜文字訊息交付</span>
+                            <span class="font-display text-xs font-semibold" style="color: #76563F;">塔羅 / 雷諾曼同價</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold tracking-wider" style="color: #76563F;">01｜一般題數制｜文字占卜</h3>
+
+                        <div class="flex flex-col md:flex-row md:items-center gap-4">
+                            <div class="grid grid-cols-2 gap-3 shrink-0">
+                                <div class="rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                    <span class="text-xs font-sans" style="color: #76563F;">單題占卜</span>
+                                    <span class="font-display text-xl font-bold" style="color: #76563F;">NT$ 200</span>
+                                </div>
+                                <div class="rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                    <span class="text-xs font-sans" style="color: #76563F;">三題占卜</span>
+                                    <span class="font-display text-xl font-bold" style="color: #76563F;">NT$ 500</span>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-1 text-xs font-sans md:pl-3" style="color: #76563F;">
+                                <li class="flex items-center gap-2"><span>✦</span><span>預先提供問題，由占卜師進行細膩占卜解析</span></li>
+                                <li class="flex items-center gap-2"><span>✦</span><span>交付方式為完整文字訊息（塔羅與雷諾曼同價）</span></li>
+                                <li class="flex items-center gap-2"><span>✦</span><span>三題方案可針對同一主題的不同面向探索</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 lg:w-48">
+                        <button type="button" onclick="selectBookingPlan('01｜一般題數制・文字占卜｜單題（NT$ 200）')"
+                            class="flex-1 py-3 px-4 rounded-xl text-xs font-semibold tracking-wider transition-all"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            預約單題 $200
+                        </button>
+                        <button type="button" onclick="selectBookingPlan('01｜一般題數制・文字占卜｜三題（NT$ 500）')"
+                            class="flex-1 py-3 px-4 rounded-xl text-xs font-semibold tracking-wider transition-all"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            預約三題 $500
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 02｜時間制｜線上通話 -->
+                <div class="rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative shadow-sm" style="background-color: #F5F0E8; color: #76563F;">
+                    <div class="space-y-3.5 flex-grow">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs font-sans px-3 py-1 rounded-full font-medium" style="background-color: #76563F; color: #F5F0E8;">02｜即時對話・預約制</span>
+                            <span class="font-display text-xs font-semibold" style="color: #76563F;">不限題數彈性對談</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold tracking-wider" style="color: #76563F;">02｜時間制｜線上通話</h3>
+
+                        <div class="flex flex-col md:flex-row md:items-center gap-4">
+                            <div class="grid grid-cols-2 gap-3 shrink-0">
+                                <div class="rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                    <span class="text-xs font-sans" style="color: #76563F;">30 分鐘</span>
+                                    <span class="font-display text-xl font-bold" style="color: #76563F;">NT$ 500</span>
+                                </div>
+                                <div class="rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                    <span class="text-xs font-sans" style="color: #76563F;">60 分鐘</span>
+                                    <span class="font-display text-xl font-bold" style="color: #76563F;">NT$ 800</span>
+                                </div>
+                            </div>
+
+                            <ul class="space-y-1 text-xs font-sans md:pl-3" style="color: #76563F;">
+                                <li class="flex items-center gap-2"><span>✦</span><span>採預約制，可在預約時間內自由提出問題</span></li>
+                                <li class="flex items-center gap-2"><span>✦</span><span>依實際問題內容與複雜程度進行即時占卜對話</span></li>
+                                <li class="flex items-center gap-2"><span>✦</span><span>以預約時長計算，不保證固定占卜題數</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 lg:w-48">
+                        <button type="button" onclick="selectBookingPlan('02｜時間制・線上通話｜30分鐘（NT$ 500）')"
+                            class="flex-1 py-3 px-4 rounded-xl text-xs font-semibold tracking-wider transition-all shadow-sm"
+                            style="background-color: #76563F; color: #F5F0E8; border: 1px solid #76563F;">
+                            預約 30 分鐘 $500
+                        </button>
+                        <button type="button" onclick="selectBookingPlan('02｜時間制・線上通話｜60分鐘（NT$ 800）')"
+                            class="flex-1 py-3 px-4 rounded-xl text-xs font-semibold tracking-wider transition-all shadow-sm"
+                            style="background-color: #76563F; color: #F5F0E8; border: 1px solid #76563F;">
+                            預約 60 分鐘 $800
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 03｜特殊占卜 -->
+                <div class="rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm" style="background-color: #F5F0E8; color: #76563F;">
+                    <div class="space-y-3.5 flex-grow">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-xs font-sans px-2.5 py-1 rounded-full font-medium" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">特別規劃的占卜服務</span>
+                            <span class="font-display text-xs font-semibold" style="color: #76563F;">SPECIAL READINGS</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold tracking-wider" style="color: #76563F;">03｜特殊占卜</h3>
+                            <p class="text-xs font-sans mt-1" style="color: #76563F;">特別規劃的占卜服務，適合深度年度與雙系統探索。</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <!-- 項目一：塔羅十二個月流年 -->
+                            <div class="rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                <span class="text-xs sm:text-sm font-bold shrink-0" style="color: #76563F;">✦ 塔羅十二個月流年</span>
+                                <span class="font-display text-lg font-bold shrink-0" style="color: #76563F;">NT$ 1,500</span>
+                                <p class="text-[11px] font-sans leading-relaxed sm:max-w-[13rem]" style="color: #76563F;">
+                                    使用十二張塔羅牌分別對應未來一年中的各個月份，探索整年度能量走向。
+                                </p>
+                            </div>
+
+                            <!-- 項目二：塔羅＋雷諾曼綜合 -->
+                            <div class="rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                <div class="space-y-0.5 shrink-0">
+                                    <span class="text-xs sm:text-sm font-bold block" style="color: #76563F;">✧ 塔羅＋雷諾曼綜合</span>
+                                    <div class="flex items-center gap-1.5 text-xs font-sans">
+                                        <span style="color: #76563F;">單題 <strong class="font-display text-sm">NT$ 350</strong></span>
+                                        <span style="color: #76563F;">/</span>
+                                        <span style="color: #76563F;">三題 <strong class="font-display text-sm">NT$ 800</strong></span>
+                                    </div>
+                                </div>
+                                <p class="text-[11px] font-sans leading-relaxed sm:max-w-[13rem]" style="color: #76563F;">
+                                    同一問題分別使用塔羅與雷諾曼占卜，最後整合兩套牌組的內在與事件訊息。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-2 shrink-0 lg:w-52">
+                        <button type="button" onclick="selectBookingPlan('03｜特殊占卜・塔羅十二個月流年（NT$ 1,500）')"
+                            class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold tracking-wider transition-all"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            預約十二個月流年 $1,500
+                        </button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="selectBookingPlan('03｜特殊占卜・塔羅＋雷諾曼綜合｜單題（NT$ 350）')"
+                                class="py-2.5 px-2 rounded-xl text-[11px] font-semibold tracking-wider transition-all"
+                                style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                雙牌卡單題 $350
+                            </button>
+                            <button type="button" onclick="selectBookingPlan('03｜特殊占卜・塔羅＋雷諾曼綜合｜三題（NT$ 800）')"
+                                class="py-2.5 px-2 rounded-xl text-[11px] font-semibold tracking-wider transition-all"
+                                style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                雙牌卡三題 $800
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 預約流程與互動式「預約訊息產生器」 -->
+            <div id="booking-generator-section" class="rounded-3xl p-6 sm:p-10 mirror-frame space-y-8" style="background-color: #F5F0E8; color: #76563F;">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8">
+                    <div class="space-y-1.5">
+                        <span class="font-display text-xs font-bold tracking-widest" style="color: #76563F;">STEP 01 • 傳送預約單</span>
+                        <h4 class="text-base font-bold" style="color: #76563F;">複製下方預約訊息</h4>
+                        <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                            選擇方案並確認訊息內容（若剛完成線上抽牌，系統會自動附上你的抽牌紀錄供占卜師參考），前往 IG 私訊 <span class="font-medium" style="color: #76563F;">@weijingroom.tarot</span>。
+                        </p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="font-display text-xs font-bold tracking-widest" style="color: #76563F;">STEP 02 • 聚焦與保留</span>
+                        <h4 class="text-base font-bold" style="color: #76563F;">確認問題與完成匯款</h4>
+                        <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                            收到私訊後會先協助你聚焦提問核心，確認排程時段並提供轉帳資訊，完成匯款即保留名額。
+                        </p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <span class="font-display text-xs font-bold tracking-widest" style="color: #76563F;">STEP 03 • 靜心占卜</span>
+                        <h4 class="text-base font-bold" style="color: #76563F;">交付報告或展開對話</h4>
+                        <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                            文字報告將於確認匯款後 24–48 小時內送達；即時對談則於約定時間準時連線展開。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="booking-template-box" class="text-sm font-bold tracking-widest" style="color: #76563F;">
+                            ✦ 互動式預約訊息產生器（可直接編輯後複製）
+                        </label>
+                        <button type="button" id="btn-attach-draw" onclick="attachLatestDrawToBooking()"
+                            class="hidden text-xs font-sans px-3 py-1 rounded-full transition-colors"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            + 附帶剛才線上抽出的牌面結果
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+                        <div class="lg:col-span-2">
+                            <textarea id="booking-template-box" rows="6"
+                                class="w-full h-full p-4 rounded-2xl text-xs sm:text-sm font-sans leading-relaxed focus:outline-none"
+                                style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">你好未鏡室，我想預約一對一真人占卜：
+• 預約方案：01｜一般題數制・文字占卜｜單題（NT$ 200）
+• 稱呼／暱稱：
+• 希望使用的占卜方式（塔羅牌組）：
+• 想詢問的問題與背景簡述：
+• 希望預約的時段（平日晚上／假日）：</textarea>
+                        </div>
+
+                        <div class="flex flex-col justify-center gap-3">
+                            <button type="button" onclick="copyBookingTemplate()"
+                                class="w-full py-3.5 px-5 rounded-xl text-xs sm:text-sm font-semibold tracking-widest transition-all"
+                                style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                1. 一鍵複製預約格式
+                            </button>
+                            <a href="https://www.instagram.com/weijingroom.tarot/" target="_blank" rel="noopener noreferrer"
+                                class="w-full py-4 px-5 rounded-xl text-xs sm:text-sm font-semibold tracking-widest text-center shadow-md transition-all flex items-center justify-center gap-2"
+                                style="background-color: #76563F; color: #F5F0E8; border: 1px solid #76563F;">
+                                <span>2. 前往 IG 私訊 @weijingroom.tarot</span>
+                                <span>↗</span>
+                            </a>
+                            <p class="text-[11px] font-sans text-center" style="color: #76563F;">
+                                點擊複製後，前往 Instagram 貼上私訊即可完成預約申請
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. 線上抽牌 (DRAW)：選牌組 ➔ 探索引導與牌陣 ➔ 洗牌翻牌 ➔ 結果
+             ========================================================= -->
+        <section id="view-draw" class="view-section hidden space-y-8" style="background-color: #F5F0E8; color: #76563F;">
+            <div class="text-center space-y-2 max-w-xl mx-auto">
+                <span class="font-display text-xs tracking-[0.26em] uppercase" style="color: #76563F;">ONLINE DIVINATION</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[0.18em]" style="color: #76563F;">線上靜心抽牌</h2>
+                <p class="text-xs sm:text-sm font-sans" style="color: #76563F;">
+                    放慢呼吸，讓占卜如鏡面般映照你此刻的真實狀態。
+                </p>
+            </div>
+
+            <!-- 階段 0：獨立牌組選擇頁（塔羅牌組 vs 雷諾曼牌組） -->
+            <div id="draw-deck-select-box" class="max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 mirror-frame space-y-6" style="background-color: #F5F0E8; color: #76563F;">
+                <div class="text-center space-y-1.5">
+                    <span class="font-display text-xs tracking-[0.22em] uppercase font-semibold" style="color: #76563F;">STEP 01 • CHOOSE YOUR DECK</span>
+                    <h3 class="text-lg sm:text-xl font-bold tracking-wider" style="color: #76563F;">先選擇今天想靠近的占卜方式</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- 塔羅牌組保留霧玫瑰 #B79A9C -->
+                    <button type="button" onclick="proceedWithDeck('tarot')"
+                        class="p-6 rounded-2xl bg-cream hover:bg-rose/15 border border-rose text-left transition-all space-y-2.5 group shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-sans px-2.5 py-0.5 rounded-full bg-rose text-cream font-medium">塔羅牌組</span>
+                            <span class="text-xs font-sans text-rose-dark group-hover:translate-x-0.5 transition-transform">進入探索 →</span>
+                        </div>
+                        <h4 class="text-lg font-bold tracking-wider" style="color: #76563F;">塔羅牌組</h4>
+                        <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                            適合探索內在狀態、心理脈絡、情感互動、選項抉擇與年度流年節奏。
+                        </p>
+                    </button>
+
+                    <!-- 雷諾曼牌組保留鼠尾草綠 #A7AD9D -->
+                    <button type="button" onclick="proceedWithDeck('lenormand')"
+                        class="p-6 rounded-2xl bg-cream hover:bg-sage/15 border border-sage text-left transition-all space-y-2.5 group shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-sans px-2.5 py-0.5 rounded-full bg-sage text-cream font-medium">雷諾曼牌組</span>
+                            <span class="text-xs font-sans text-sage-dark group-hover:translate-x-0.5 transition-transform">進入探索 →</span>
+                        </div>
+                        <h4 class="text-lg font-bold tracking-wider" style="color: #76563F;">雷諾曼牌組</h4>
+                        <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                            透過直覺意象搭配串聯事件起承轉合、日常互動與近期發展線索。
+                        </p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 階段 A：牌陣選擇與問題確認 -->
+            <div id="draw-setup-box" class="hidden max-w-3xl mx-auto rounded-3xl p-6 sm:p-10 mirror-frame space-y-7" style="background-color: #F5F0E8; color: #76563F;">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: #76563F;">
+                    <span id="selected-deck-pill" class="px-3 py-1 rounded-full bg-rose text-cream text-xs font-sans font-medium tracking-wider">
+                        目前探索：塔羅牌組
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openGuidedExplorerModal()"
+                            class="text-xs font-sans px-3 py-1.5 rounded-lg transition-colors"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            不知道怎麼問？開啟探索引導
+                        </button>
+                        <button type="button" onclick="backToDeckSelection()"
+                            class="text-xs font-sans px-3 py-1.5 rounded-lg transition-colors"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            ← 重新選擇牌組
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 步驟一：選擇牌陣（可自行更換） -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded font-display text-xs" style="background-color: #76563F; color: #F5F0E8;">01</span>
+                            <label id="draw-spread-label" class="text-sm sm:text-base font-bold tracking-widest" style="color: #76563F;">選擇塔羅牌陣</label>
+                        </div>
+                        <span class="text-[11px] font-sans" style="color: #76563F;">可依直覺自行更換</span>
+                    </div>
+                    <div id="draw-spread-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- 步驟二：確認或自訂問題 -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded font-display text-xs" style="background-color: #76563F; color: #F5F0E8;">02</span>
+                            <label for="draw-question-input" class="text-sm sm:text-base font-bold tracking-widest" style="color: #76563F;">確認或自訂問題</label>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="chooseUnsureQuestion()"
+                                class="text-xs font-sans px-3 py-1 rounded-full transition-colors"
+                                style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                我還不確定想問什麼
+                            </button>
+                            <button type="button" onclick="clearQuestionInput()"
+                                class="text-xs font-sans px-2.5 py-1 rounded-full transition-colors"
+                                style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                                清空
+                            </button>
+                        </div>
+                    </div>
+
+                    <input type="text" id="draw-question-input" maxlength="80"
+                        value="我目前的狀態如何？"
+                        placeholder="請輸入你想探索的問題（亦可留白直接抽牌）"
+                        class="w-full px-4 py-3.5 rounded-xl text-sm font-sans focus:outline-none"
+                        style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                    <p id="yearly-question-lock-hint" class="hidden text-xs font-sans" style="color: #76563F;">
+                        ✦ 已自動套用並鎖定年度流年問題（若需自訂問題，請切換其他牌陣）
+                    </p>
+
+                    <!-- 二擇一牌陣專屬：選項 A 與選項 B 輸入欄位 -->
+                    <div id="choice-options-box" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="space-y-1">
+                            <label for="choice-option-a" class="block text-xs font-bold tracking-wider" style="color: #76563F;">✦ 選項 A 內容</label>
+                            <input type="text" id="choice-option-a" maxlength="40"
+                                placeholder="例如：留在原公司 / 主動聯繫對方"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-sans focus:outline-none"
+                                style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                        </div>
+                        <div class="space-y-1">
+                            <label for="choice-option-b" class="block text-xs font-bold tracking-wider" style="color: #76563F;">✦ 選項 B 內容</label>
+                            <input type="text" id="choice-option-b" maxlength="40"
+                                placeholder="例如：接受新工作邀約 / 保持距離觀望"
+                                class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-sans focus:outline-none"
+                                style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 開始洗牌按鈕 -->
+                <div class="pt-2">
+                    <button type="button" id="btn-start-shuffle" onclick="beginShuffleStage()"
+                        class="w-full py-4 rounded-xl bg-rose hover:bg-rose-dark text-cream font-semibold text-sm sm:text-base tracking-[0.22em] shadow-md transition-all">
+                        確認牌陣・靜心洗牌
+                    </button>
+                </div>
+            </div>
+
+            <!-- 階段 B：互動洗牌與扇形選牌 -->
+            <div id="draw-interactive-box" class="hidden max-w-4xl mx-auto space-y-6 text-center" style="background-color: #F5F0E8; color: #76563F;">
+                <div class="rounded-2xl p-5 space-y-1.5 shadow-sm" style="background-color: #F5F0E8; color: #76563F;">
+                    <p id="active-draw-meta" class="text-xs font-sans tracking-wider" style="color: #76563F;"></p>
+                    <h3 id="active-draw-status" class="text-lg sm:text-xl font-bold tracking-wider" style="color: #76563F;">第一次洗牌：全副洗牌中...</h3>
+                </div>
+
+                <div class="relative h-64 sm:h-72 w-full flex items-center justify-center select-none overflow-hidden rounded-3xl" style="background-color: #F5F0E8;">
+                    <div id="shuffle-deck-stage" class="relative w-full h-full flex items-center justify-center"></div>
+                </div>
+
+                <div id="chosen-slots-row" class="flex flex-wrap items-center justify-center gap-3"></div>
+            </div>
+
+            <!-- 階段 C：3D 翻牌儀式區 -->
+            <div id="draw-flip-box" class="hidden max-w-4xl mx-auto space-y-6" style="background-color: #F5F0E8; color: #76563F;">
+                <div class="rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm" style="background-color: #F5F0E8; color: #76563F;">
+                    <div class="text-center sm:text-left">
+                        <span class="text-xs font-sans" style="color: #76563F;">點擊單張牌背翻開，或使用一鍵全翻</span>
+                        <h3 id="flip-stage-question" class="text-base sm:text-lg font-bold mt-0.5" style="color: #76563F;"></h3>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" id="btn-flip-all" onclick="flipAllDrawnCards()"
+                            class="px-4 py-2 rounded-xl text-xs font-medium tracking-wider transition-colors"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            一鍵全翻
+                        </button>
+                        <button type="button" onclick="resetDrawFlow()"
+                            class="px-4 py-2 rounded-xl text-xs font-medium tracking-wider transition-colors"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            重新抽牌
+                        </button>
+                    </div>
+                </div>
+
+                <div id="flip-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5 justify-items-center"></div>
+            </div>
+
+            <!-- 階段 D：抽牌結果檢視 ＋ 真人一對一解讀私訊入口 -->
+            <div id="draw-result-box" class="hidden max-w-4xl mx-auto space-y-8 pt-2" style="background-color: #F5F0E8; color: #76563F;">
+                <div class="rounded-3xl p-6 sm:p-8 mirror-frame flex flex-col md:flex-row items-start md:items-center justify-between gap-4" style="background-color: #F5F0E8; color: #76563F;">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-sans" style="color: #76563F;">
+                            <span id="res-deck-badge" class="px-2.5 py-0.5 rounded-full bg-rose/25 text-coffee font-medium">塔羅牌組</span>
+                            <span id="res-spread-name" class="font-medium" style="color: #76563F;">單張牌組</span>
+                            <span>•</span>
+                            <span id="res-timestamp"></span>
+                        </div>
+                        <h3 id="res-question-title" class="text-xl sm:text-2xl font-bold tracking-wide" style="color: #76563F;">
+                            所問：今日心靈微光指引
+                        </h3>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" onclick="copyDrawResultText()"
+                            class="px-4 py-2.5 rounded-xl text-xs font-medium tracking-wider transition-colors"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            複製抽牌紀錄
+                        </button>
+                        <button type="button" onclick="resetDrawFlow()"
+                            class="px-4 py-2.5 rounded-xl text-xs font-medium tracking-wider transition-colors"
+                            style="background-color: #76563F; color: #F5F0E8; border: 1px solid #76563F;">
+                            再抽一次
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 每張牌面基本資訊與牌位意義 -->
+                <div id="res-cards-list" class="space-y-5"></div>
+
+                <!-- 真人一對一深度占卜引導區塊（#F5F0E8 × #76563F） -->
+                <div class="rounded-3xl p-7 sm:p-10 shadow-md relative overflow-hidden" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                    <div class="max-w-2xl mx-auto text-center space-y-4 relative z-10">
+                        <span class="inline-block px-3.5 py-1 rounded-full font-display text-xs tracking-[0.22em] uppercase shadow-sm" style="background-color: #76563F; color: #F5F0E8;">
+                            1-ON-1 PERSONAL READING
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-bold tracking-wider leading-snug" style="color: #76563F;">
+                            占卜陪你看見了眼前的線索，<br class="sm:hidden">若想深入梳理細節，歡迎預約一對一真人占卜
+                        </h3>
+                        <p class="text-xs sm:text-sm font-sans leading-relaxed" style="color: #76563F;">
+                            線上抽牌提供核心牌義與自我覺察提問；若你想針對自身處境進行完整脈絡梳理與深度對話，歡迎帶著這次的牌面紀錄私訊未鏡室預約一對一占卜。
+                        </p>
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button type="button" onclick="goToBookingWithCurrentDraw()"
+                                class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-sm tracking-[0.18em] shadow transition-all"
+                                style="background-color: #76563F; color: #F5F0E8; border: 1px solid #76563F;">
+                                預約一對一真人占卜 →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. 關於未鏡室 (ABOUT)：品牌故事與理念
+             ========================================================= -->
+        <section id="view-about" class="view-section hidden space-y-10 max-w-4xl mx-auto" style="background-color: #F5F0E8; color: #76563F;">
+            <div class="text-center space-y-2">
+                <span class="font-display text-xs tracking-[0.26em] uppercase" style="color: #76563F;">ABOUT WEI JING SHI</span>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-[0.18em]" style="color: #76563F;">關於未鏡室</h2>
+            </div>
+
+            <div class="rounded-3xl p-7 sm:p-12 mirror-frame space-y-8" style="background-color: #F5F0E8; color: #76563F;">
+                <!-- 品牌故事與理念內文 -->
+                <div class="space-y-5">
+                    <h3 class="text-xl sm:text-2xl font-bold tracking-wider" style="color: #76563F;">
+                        「人生未竟，視角未盡，仍有可拾之頁。」
+                    </h3>
+                    <div class="space-y-4 text-sm sm:text-base font-sans leading-loose" style="color: #76563F;">
+                        <p>
+                            生活中總有一些時刻，讓我們感到困惑，或是不知道該如何做出選擇。
+                        </p>
+                        <p>
+                            未鏡室希望透過塔羅與雷諾曼，陪伴你從不同的角度看待問題，整理內心的想法，也重新看見自己。
+                        </p>
+                        <p>
+                            不急著給出標準答案，而是希望每一次的牌卡探索，都能讓你多一點理解、多一點方向，也多看見一些可能。
+                        </p>
+                        <p class="pt-1 font-bold" style="color: #76563F;">
+                            答案或許還沒出現，但你可以從不同的視角，重新認識自己。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 底部互動轉換區 -->
+                <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4" style="border-top: 1px solid rgba(118, 86, 63, 0.25);">
+                    <div class="text-xs font-sans" style="color: #76563F;">
+                        官方 Instagram：<a href="https://www.instagram.com/weijingroom.tarot/" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-4" style="color: #76563F;">@weijingroom.tarot</a>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="navigateTo('draw')"
+                            class="px-5 py-2.5 rounded-xl text-xs font-medium tracking-wider transition-colors"
+                            style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            前往線上抽牌
+                        </button>
+                        <button type="button" onclick="navigateTo('reading')"
+                            class="px-5 py-2.5 rounded-xl text-xs font-medium tracking-wider transition-colors"
+                            style="background-color: #76563F; color: #F5F0E8; border: 1px solid #76563F;">
+                            預約真人占卜
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 Footer -->
+    <footer class="relative z-10 border-t mt-12" style="background-color: #F5F0E8; border-color: #76563F; color: #76563F;">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-sans" style="color: #76563F;">
+            <div class="flex items-center gap-2">
+                <span class="font-serif font-bold tracking-widest" style="color: #76563F;">未鏡室 WEI JING SHI</span>
+                <span>•</span>
+                <span>人生未竟，視角未盡，仍有可拾之頁</span>
+            </div>
+            <div>
+                <a href="https://www.instagram.com/weijingroom.tarot/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 transition-colors" style="color: #76563F;">
+                    IG @weijingroom.tarot
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         彈窗 1：探索問題引導與牌陣推薦 Modal（從「不知道怎麼問？」開啟）
+         ========================================================= -->
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 backdrop-blur-sm" style="background-color: rgba(118, 86, 63, 0.45);">
+        <div class="rounded-3xl max-w-2xl w-full p-6 sm:p-8 mirror-frame space-y-5 relative max-h-[90vh] overflow-y-auto" style="background-color: #F5F0E8; color: #76563F;">
+            <button type="button" onclick="closeGuideModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                ✕
+            </button>
+
+            <div id="guided-explorer-panel" class="space-y-5">
+                <div class="space-y-1.5 pb-3 pr-8 border-b" style="border-color: #76563F;">
+                    <span class="text-[11px] font-display tracking-[0.2em] uppercase font-semibold block" style="color: #76563F;">EXPLORATION GUIDE</span>
+                    <h3 class="text-lg sm:text-xl font-bold tracking-wider" style="color: #76563F;">探索問題引導與牌陣推薦</h3>
+                    <p class="text-xs font-sans leading-relaxed" style="color: #76563F;">
+                        「占卜提供的是觀察與思考的角度，並非絕對的結果。真正的選擇權，始終在你手中」
+                    </p>
+                </div>
+
+                <!-- 0. 選擇想使用的占卜方式 -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold tracking-wider" style="color: #76563F;">0. 選擇想探索的占卜方式</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="guide-deck-btn-tarot" onclick="setGuidedDeckType('tarot')"
+                            class="px-4 py-2.5 rounded-xl text-xs font-sans font-semibold border transition-all bg-rose text-cream border-rose-dark">
+                            ✦ 塔羅牌組
+                        </button>
+                        <button type="button" id="guide-deck-btn-lenormand" onclick="setGuidedDeckType('lenormand')"
+                            class="px-4 py-2.5 rounded-xl text-xs font-sans font-semibold border transition-all bg-cream text-coffee border-oat hover:border-coffee">
+                            ✧ 雷諾曼牌組
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1. 選擇探索主題 -->
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label class="block text-xs font-bold tracking-wider" style="color: #76563F;">1. 選擇探索主題</label>
+                        <button type="button" id="btn-annual-entrance" onclick="activateAnnualExploration()"
+                            class="text-xs font-sans px-3 py-1 rounded-full bg-rose/20 hover:bg-rose hover:text-cream text-coffee border border-rose font-medium transition-all flex items-center gap-1">
+                            <span>✦ 年度流年探索（十二張牌組＋年度總結）</span>
+                        </button>
+                    </div>
+                    <div id="guide-topic-buttons" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- 2. 選擇探索方向 -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold tracking-wider" style="color: #76563F;">2. 選擇探索方向（點選可帶入參考問題）</label>
+                    <div id="guide-purpose-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+
+                <!-- 3. 自動推薦牌陣原因與用途 -->
+                <div id="guide-recommendation-box" class="rounded-xl p-4 space-y-2" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold" id="guide-rec-title" style="color: #76563F;">推薦牌陣：單張牌組</span>
+                        <span id="guide-rec-badge" class="text-[11px] font-sans px-2.5 py-0.5 rounded-full bg-rose/25 text-coffee font-medium">依探索方向推薦</span>
+                    </div>
+                    <p id="guide-rec-purpose" class="text-xs font-sans font-medium leading-relaxed" style="color: #76563F;"></p>
+                    <p id="guide-rec-reason" class="text-xs font-sans leading-relaxed" style="color: #76563F;"></p>
+                </div>
+
+                <!-- 前往該牌組開始抽牌按鈕 -->
+                <div>
+                    <button type="button" id="btn-apply-guide-to-deck" onclick="applyGuideAndGoToDeck()"
+                        class="w-full py-3.5 px-5 rounded-xl bg-rose hover:bg-rose-dark text-cream font-semibold text-xs sm:text-sm tracking-[0.18em] shadow-md transition-all">
+                        帶著這個方向前往「塔羅牌組」抽牌 →
+                    </button>
+                </div>
+
+                <!-- 找不到適合的問題：直接私訊引導 -->
+                <div class="rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                    <div class="space-y-0.5">
+                        <p class="text-xs font-bold" style="color: #76563F;">找不到適合的問題嗎？</p>
+                        <p class="text-[11px] font-sans" style="color: #76563F;">沒關係，你可以直接私訊未鏡室，由占卜師親自陪你梳理思緒、整理問題並安排占卜。</p>
+                    </div>
+                    <button type="button" onclick="closeGuideModal(); goToDirectConsultForQuestion();"
+                        class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-sans font-medium tracking-wider transition-colors"
+                        style="background-color: #76563F; color: #F5F0E8; border: 1px solid #76563F;">
+                        私訊協助整理問題 →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         彈窗 2：抽牌歷史紀錄 Modal
+         ========================================================= -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 backdrop-blur-sm" style="background-color: rgba(118, 86, 63, 0.45);">
+        <div class="rounded-3xl max-w-2xl w-full p-6 sm:p-8 mirror-frame space-y-5 relative max-h-[90vh] overflow-y-auto" style="background-color: #F5F0E8; color: #76563F;">
+            <button type="button" onclick="closeHistoryModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                ✕
+            </button>
+            <div class="flex items-center justify-between border-b pb-3 pr-8" style="border-color: #76563F;">
+                <div>
+                    <span class="font-display text-[11px] tracking-[0.2em] uppercase" style="color: #76563F;">DRAW HISTORY</span>
+                    <h3 class="text-xl font-bold" style="color: #76563F;">未鏡室・過往抽牌紀錄</h3>
+                </div>
+                <button type="button" onclick="clearAllHistory()" class="text-xs font-sans underline" style="color: #76563F;">
+                    清空紀錄
+                </button>
+            </div>
+            <div id="history-modal-list" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-xs font-sans tracking-wider shadow-lg opacity-0 pointer-events-none transition-opacity duration-300" style="background-color: #76563F; color: #F5F0E8;">
+        已複製到剪貼簿
+    </div>
+
+    <script>
+        /* =========================================================================
+           牌陣規則定義（各牌陣牌位意義皆獨立設定）：
+           塔羅：單張牌組、三張牌組、四張牌組、五張牌組（深度探索）、二擇一牌陣、十二張牌組＋年度總結（13張）
+           雷諾曼：二張牌組、三張牌組、五張牌組
+           ========================================================================= */
+        const TAROT_SPREADS = [
+            {
+                id: 't1',
+                name: '單張牌組',
+                count: 1,
+                purpose: '單一問題探索：快速聚焦當下最核心的訊息與狀態提醒。',
+                desc: '適合單一問題探索、每日狀態聚焦或直覺提醒。',
+                slots: ['核心視角｜映照此刻最值得留意的一句提醒與能量焦點']
+            },
+            {
+                id: 't3',
+                name: '三張牌組',
+                count: 3,
+                purpose: '狀態及事件脈絡：梳理事情從過去成因、現在狀態到未來發展的完整脈絡。',
+                desc: '適合探索狀態及事件脈絡，看見事情如何一步步演變。',
+                slots: [
+                    '第一張｜過往成因：形塑現況的背景因素與過去累積的脈絡',
+                    '第二張｜目前狀態：你此刻所處的位置、核心課題與真實感受',
+                    '第三張｜事件走向：若依循目前步調，接下來可能延伸的發展線索'
+                ]
+            },
+            {
+                id: 't4',
+                name: '四張牌組',
+                count: 4,
+                purpose: '對方想法與感受：細膩拆解對方的表層態度、內心想法、真實感受與潛在期待。',
+                desc: '適合探索對方想法與感受，釐清表面言行與內心真實情緒的落差。',
+                slots: [
+                    '第一張｜外在態度：對方目前在互動中所表現出的表面樣貌',
+                    '第二張｜內心想法：對方理智層面對這段關係或事件真實思考的事',
+                    '第三張｜深層感受：對方心底未說出口的情感溫度或顧慮',
+                    '第四張｜互動提醒：在理解彼此狀態後，你可以留意的相處視角'
+                ]
+            },
+            {
+                id: 't5',
+                name: '五張牌組',
+                count: 5,
+                purpose: '深度探索：從核心狀態、雙向互動、隱藏盲點到發展可能性的全面深度探索。',
+                desc: '適合深度探索複雜議題，多維度檢視內在狀態、互動連結與發展空間。',
+                slots: [
+                    '第一張｜你的狀態：你在這件事或關係中的真實需求與心境位置',
+                    '第二張｜外在／對方狀態：外在環境或對方目前所展現的狀態與節奏',
+                    '第三張｜核心連結：目前局勢或互動的核心氛圍與關鍵牽引之處',
+                    '第四張｜隱藏盲點：容易產生卡頓、誤解或尚未被察覺的內在慣性',
+                    '第五張｜發展可能：接下來可留意的突破方向與其他可能性'
+                ]
+            },
+            {
+                id: 't_choice',
+                name: '二擇一牌陣',
+                count: 5,
+                purpose: '兩個選項比較：並列對照選項 A 與選項 B 的發展過程與可能結果。',
+                desc: '適合兩個選項比較，協助看清不同決定各自帶來的體驗與收穫。',
+                slots: [
+                    '第一張｜抉擇核心：你目前站在分岔路口前的真實立足點與考量',
+                    '第二張｜選項 A 過程：若選擇方向 A，過程中將會經歷的狀態',
+                    '第三張｜選項 A 結果：方向 A 較可能帶來的階段性收穫與風景',
+                    '第四張｜選項 B 過程：若選擇方向 B，過程中將會經歷的狀態',
+                    '第五張｜選項 B 結果：方向 B 較可能帶來的階段性收穫與風景'
+                ]
+            },
+            {
+                id: 't_yearly',
+                name: '十二張牌組＋年度總結',
+                count: 13,
+                purpose: '年度流年：依序展開未來 12 個月的能量節奏，並加上 1 張年度核心總結。',
+                desc: '適合年度流年探索，逐月檢視未來 1 至 12 月步調並整合年度總結。',
+                slots: [
+                    '1月運勢｜開啟新週期的能量焦點與起步提醒',
+                    '2月運勢｜人際互動與內在節奏的調整契機',
+                    '3月運勢｜行動推進與春季萌芽的關鍵動向',
+                    '4月運勢｜穩定基礎與務實耕耘的重點提示',
+                    '5月運勢｜思緒交流與面對變化的應對視角',
+                    '6月運勢｜年中盤點與情感關係的溫柔照見',
+                    '7月運勢｜內在覺察與突破舒適圈的成長課題',
+                    '8月運勢｜熱情展現與外在局勢的互動亮點',
+                    '9月運勢｜細節整理與生活秩序的重新對齊',
+                    '10月運勢｜關係平衡與重要抉擇的思考方向',
+                    '11月運勢｜深層沉澱與放下執念的轉化力量',
+                    '12月運勢｜年度收成與為下階段蓄力的祝福',
+                    '✦ 年度總結｜貫穿整年度的核心課題與整體能量祝福'
+                ]
+            }
+        ];
+
+        const LENORMAND_SPREADS = [
+            {
+                id: 'l2',
+                name: '二張牌組',
+                count: 2,
+                purpose: '單一問題與今日線索：透過兩張牌的意象組合捕捉核心提示。',
+                desc: '雷諾曼基礎雙牌組，透過雙牌意象搭配讀取簡潔明確的線索。',
+                slots: [
+                    '第一張｜核心意象：目前最直接浮現的事件主軸或氣氛',
+                    '第二張｜補充線索：為第一張牌帶來細節、互動或微調方向'
+                ]
+            },
+            {
+                id: 'l3',
+                name: '三張牌組',
+                count: 3,
+                purpose: '狀態及事件脈絡：以三張連貫意象串聯事件起承轉合與發展線索。',
+                desc: '適合單一問題與事件脈絡，呈現事件開端、過程與階段落點。',
+                slots: [
+                    '第一張｜事件開端：問題目前的切入點或起因線索',
+                    '第二張｜發展過程：事情推進時的互動、變數或關鍵動作',
+                    '第三張｜階段落點：這組意象目前指向的畫面與提醒'
+                ]
+            },
+            {
+                id: 'l5',
+                name: '五張牌組',
+                count: 5,
+                purpose: '深度探索：展開較完整的事件脈絡、周邊互動與走向。',
+                desc: '適合深度探索完整情境，看見多方因素如何交織。',
+                slots: [
+                    '第一張｜情境背景：這段關係或事件發生的基礎狀態',
+                    '第二張｜近因牽動：近期正在影響局勢的關鍵事件或想法',
+                    '第三張｜核心畫面：目前最顯著、最需要關注的中心焦點',
+                    '第四張｜外在互動：對方態度或周遭環境帶來的實際反應',
+                    '第五張｜延伸走向：接下來值得留意的發展趨勢與線索'
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           四大探索主題與探索方向（依你提供的 01~04 問題清單設計 + 每類皆含「其他問題」）
+           流年牌陣獨立為年度探索入口，不硬塞進一般問題分類
+           ========================================================================= */
+        const EXPLORATION_TOPICS = [
+            '01 自我探索',
+            '02 感情關係',
+            '03 人際關係',
+            '04 工作方向'
+        ];
+
+        const EXPLORATION_DIRECTIONS = {
+            tarot: [
+                // 01 自我探索
+                { id: 't_self_1', topic: '01 自我探索', label: '我目前的狀態如何？', sampleQuestion: '我目前的狀態如何？', spreadId: 't1', reason: '聚焦於當下內在能量與心境狀態，單張牌組能直接映照你此刻最核心的樣貌。' },
+                { id: 't_self_2', topic: '01 自我探索', label: '我真正想要的是什麼？', sampleQuestion: '我真正想要的是什麼？', spreadId: 't1', reason: '抽離外界期待、回到內心真實渴望時，單張牌組能給予純粹直覺的回應。' },
+                { id: 't_self_3', topic: '01 自我探索', label: '我目前最大的困難是什麼？', sampleQuestion: '我目前最大的困難是什麼？', spreadId: 't3', reason: '透過三張牌組檢視過往成因、目前狀態與走向，能幫助看清卡住自己的真正核心。' },
+                { id: 't_self_4', topic: '01 自我探索', label: '我有哪些需要改變的地方？', sampleQuestion: '我有哪些需要改變的地方？', spreadId: 't5', reason: '五張牌組能深入照見內在慣性與隱藏盲點，協助進行深度的自我覺察。' },
+                { id: 't_self_5', topic: '01 自我探索', label: '我該如何突破目前的困境？', sampleQuestion: '我該如何突破目前的困境？', spreadId: 't3', reason: '三張牌組能釐清現況成因與後續行動線索，陪你看見鬆動困境的切入點。' },
+                { id: 't_self_6', topic: '01 自我探索', label: '接下來我可以往哪個方向前進？', sampleQuestion: '接下來我可以往哪個方向前進？', spreadId: 't5', reason: '五張牌組能從內在狀態、外在環境到發展可能性展開全觀視角，適合探索下一步方向。' },
+                { id: 't_self_other', topic: '01 自我探索', label: '其他問題（自行輸入）', sampleQuestion: '', isCustom: true, spreadId: 't3', reason: '已為你保留自由輸入空間，並預設推薦適合梳理脈絡的三張牌組，你也可依直覺更換牌陣。' },
+
+                // 02 感情關係
+                { id: 't_love_1', topic: '02 感情關係', label: '他對我的想法是什麼？', sampleQuestion: '他對我的想法是什麼？', spreadId: 't4', reason: '四張牌組專為探索「對方想法與感受」設計，能同時照見表層態度與內心真實想法。' },
+                { id: 't_love_2', topic: '02 感情關係', label: '他對我有好感嗎？', sampleQuestion: '他對我有好感嗎？', spreadId: 't4', reason: '四張牌組能細膩區分對方的外在表現、內心想法與深層情感溫度。' },
+                { id: 't_love_3', topic: '02 感情關係', label: '他目前對這段關係的態度如何？', sampleQuestion: '他目前對這段關係的態度如何？', spreadId: 't4', reason: '四張牌組能完整呈現對方目前看待關係的態度、顧慮與互動提醒。' },
+                { id: 't_love_4', topic: '02 感情關係', label: '我們目前的關係狀態如何？', sampleQuestion: '我們目前的關係狀態如何？', spreadId: 't3', reason: '三張牌組能清晰梳理這段關係的過往背景、目前狀態與近期脈絡。' },
+                { id: 't_love_5', topic: '02 感情關係', label: '我們三個月內的關係互動與發展如何？', sampleQuestion: '我們三個月內的關係互動與發展如何？', spreadId: 't5', reason: '五張牌組能深度探索雙方狀態、核心連結、隱藏盲點與三個月內的互動發展可能。' },
+                { id: 't_love_6', topic: '02 感情關係', label: '對方三個月內是否會主動聯絡？', sampleQuestion: '對方三個月內是否會主動聯絡？', spreadId: 't3', reason: '三張牌組能清楚呈現對方的近況阻力、內心想法與三個月內的互動聯絡線索。' },
+                { id: 't_love_7', topic: '02 感情關係', label: '我該如何面對這段關係？', sampleQuestion: '我該如何面對這段關係？', spreadId: 't5', reason: '五張牌組能同時照見你的真實需求、關係盲點與可調整的相處視角。' },
+                { id: 't_love_8', topic: '02 感情關係', label: '我三個月內有機會遇到新的對象嗎？', sampleQuestion: '我三個月內有機會遇到新的對象嗎？', spreadId: 't3', reason: '三張牌組能映照你目前的桃花能量狀態、外在契機與三個月內的感情動向。' },
+                { id: 't_love_other', topic: '02 感情關係', label: '其他問題（自行輸入）', sampleQuestion: '', isCustom: true, spreadId: 't4', reason: '已為你保留自由輸入空間，並預設推薦適合關係探索的四張牌組，你也可依直覺更換牌陣。' },
+
+                // 03 人際關係
+                { id: 't_rel_1', topic: '03 人際關係', label: '他對我的看法是什麼？', sampleQuestion: '他對我的看法是什麼？', spreadId: 't4', reason: '四張牌組能幫助你看清對方的外在態度、內心想法與實際相處感受。' },
+                { id: 't_rel_2', topic: '03 人際關係', label: '他目前如何看待我們的關係？', sampleQuestion: '他目前如何看待我們的關係？', spreadId: 't4', reason: '四張牌組能細膩剖析對方對這段人際連結的定位、想法與互動界線。' },
+                { id: 't_rel_3', topic: '03 人際關係', label: '我與對方三個月內的關係互動與發展如何？', sampleQuestion: '我與對方三個月內的關係互動與發展如何？', spreadId: 't3', reason: '三張牌組能清楚梳理彼此互動的起因、現況與三個月內的發展走向。' },
+                { id: 't_rel_4', topic: '03 人際關係', label: '對方三個月內是否會主動聯絡？', sampleQuestion: '對方三個月內是否會主動聯絡？', spreadId: 't3', reason: '三張牌組能映照對方目前的心境距離與三個月內重新聯繫的契機。' },
+                { id: 't_rel_5', topic: '03 人際關係', label: '我在這段關係中扮演什麼角色？', sampleQuestion: '我在這段關係中扮演什麼角色？', spreadId: 't1', reason: '把焦點拉回自身定位時，單張牌組能直接映照你在互動中所展現的能量角色。' },
+                { id: 't_rel_6', topic: '03 人際關係', label: '我與同事的相處狀況如何？', sampleQuestion: '我與同事的相處狀況如何？', spreadId: 't3', reason: '三張牌組能呈現職場人際的目前氛圍、互動成因與後續相處脈絡。' },
+                { id: 't_rel_7', topic: '03 人際關係', label: '我該如何改善目前的人際關係？', sampleQuestion: '我該如何改善目前的人際關係？', spreadId: 't5', reason: '五張牌組能深度探索雙方狀態、互動核心與隱藏盲點，找出調整相處的方向。' },
+                { id: 't_rel_other', topic: '03 人際關係', label: '其他問題（自行輸入）', sampleQuestion: '', isCustom: true, spreadId: 't3', reason: '已為你保留自由輸入空間，並預設推薦三張牌組，你也可依直覺更換其他牌陣。' },
+
+                // 04 工作方向
+                { id: 't_work_1', topic: '04 工作方向', label: '我目前的工作狀態如何？', sampleQuestion: '我目前的工作狀態如何？', spreadId: 't1', reason: '單張牌組能快速收攏思緒，映照你當下在工作中的能量與心境焦點。' },
+                { id: 't_work_2', topic: '04 工作方向', label: '這份工作適合我嗎？', sampleQuestion: '這份工作適合我嗎？', spreadId: 't5', reason: '五張牌組能從你的內在需求、工作環境狀態、核心連結與盲點進行深度評估。' },
+                { id: 't_work_3', topic: '04 工作方向', label: '三個月內的求職與轉職機會如何？', sampleQuestion: '三個月內的求職與轉職機會如何？', spreadId: 't_choice', reason: '二擇一牌陣專為「兩個選項比較」設計，能並列對照不同工作選擇在三個月內的過程與結果。' },
+                { id: 't_work_4', topic: '04 工作方向', label: '我三個月內的職涯與未來發展如何？', sampleQuestion: '我三個月內的職涯與未來發展如何？', spreadId: 't5', reason: '五張牌組能全面檢視職涯現況、外在機遇、潛在盲點與三個月內的未來發展可能。' },
+                { id: 't_work_5', topic: '04 工作方向', label: '目前的工作有哪些機會與挑戰？', sampleQuestion: '目前的工作有哪些機會與挑戰？', spreadId: 't3', reason: '三張牌組能清晰呈現目前的工作基礎、眼前的挑戰與接下來的發展機會。' },
+                { id: 't_work_6', topic: '04 工作方向', label: '三個月內適合往哪個方向未來發展？', sampleQuestion: '三個月內適合往哪個方向未來發展？', spreadId: 't_choice', reason: '二擇一牌陣能協助比較兩個發展方向的過程與收穫，看清哪條路更貼近現階段的你。' },
+                { id: 't_work_other', topic: '04 工作方向', label: '其他問題（自行輸入）', sampleQuestion: '', isCustom: true, spreadId: 't3', reason: '已為你保留自由輸入空間，並預設推薦三張牌組，你也可依需求更換二擇一或五張牌組。' }
+            ],
+            lenormand: [
+                // 01 自我探索
+                { id: 'l_self_1', topic: '01 自我探索', label: '我目前的狀態如何？', sampleQuestion: '我目前的狀態如何？', spreadId: 'l2', reason: '雷諾曼二張牌組透過雙牌意象組合，能精準捕捉你當下的心境主調與線索。' },
+                { id: 'l_self_2', topic: '01 自我探索', label: '我真正想要的是什麼？', sampleQuestion: '我真正想要的是什麼？', spreadId: 'l2', reason: '二張牌組簡潔明快，能直接映照你心底最在意的核心意象。' },
+                { id: 'l_self_3', topic: '01 自我探索', label: '我目前最大的困難是什麼？', sampleQuestion: '我目前最大的困難是什麼？', spreadId: 'l3', reason: '三張牌組能串聯事件的開端、卡點過程與階段落點，看清困難所在。' },
+                { id: 'l_self_4', topic: '01 自我探索', label: '我有哪些需要改變的地方？', sampleQuestion: '我有哪些需要改變的地方？', spreadId: 'l3', reason: '三張牌組能清楚呈現目前狀態與需要微調的行動線索。' },
+                { id: 'l_self_5', topic: '01 自我探索', label: '我該如何突破目前的困境？', sampleQuestion: '我該如何突破目前的困境？', spreadId: 'l5', reason: '五張牌組能展開較完整的情境背景、近因牽動與突破走向。' },
+                { id: 'l_self_6', topic: '01 自我探索', label: '三個月內我可以往哪個方向未來發展？', sampleQuestion: '三個月內我可以往哪個方向未來發展？', spreadId: 'l5', reason: '五張牌組能從背景、核心畫面到三個月內的延伸走向，提供清晰的行動線索。' },
+                { id: 'l_self_other', topic: '01 自我探索', label: '其他問題（自行輸入）', sampleQuestion: '', isCustom: true, spreadId: 'l3', reason: '已為你保留自由輸入空間，並預設推薦雷諾曼三張牌組，你也可自由更換牌陣。' },
+
+                // 02 感情關係
+                { id: 'l_love_1', topic: '02 感情關係', label: '他對我的想法是什麼？', sampleQuestion: '他對我的想法是什麼？', spreadId: 'l3', reason: '雷諾曼三張牌組能具體描繪對方的想法開端、互動態度與近期表現。' },
+                { id: 'l_love_2', topic: '02 感情關係', label: '他對我有好感嗎？', sampleQuestion: '他對我有好感嗎？', spreadId: 'l2', reason: '二張牌組能簡潔映照對方目前對你的互動氣氛與好感線索。' },
+                { id: 'l_love_3', topic: '02 感情關係', label: '他目前對這段關係的態度如何？', sampleQuestion: '他目前對這段關係的態度如何？', spreadId: 'l3', reason: '三張牌組能清晰呈現對方目前的態度切入點與近期互動線索。' },
+                { id: 'l_love_4', topic: '02 感情關係', label: '我們目前的關係狀態如何？', sampleQuestion: '我們目前的關係狀態如何？', spreadId: 'l2', reason: '二張牌組透過雙牌組合，能精準捕捉兩人當下的關係主調。' },
+                { id: 'l_love_5', topic: '02 感情關係', label: '我們三個月內的關係互動與發展如何？', sampleQuestion: '我們三個月內的關係互動與發展如何？', spreadId: 'l5', reason: '五張牌組能完整展開感情背景、近因牽動、核心畫面與三個月內的延伸走向。' },
+                { id: 'l_love_6', topic: '02 感情關係', label: '對方三個月內是否會主動聯絡？', sampleQuestion: '對方三個月內是否會主動聯絡？', spreadId: 'l3', reason: '三張牌組能串聯對方的近況動態、猶豫點與三個月內的聯絡線索。' },
+                { id: 'l_love_7', topic: '02 感情關係', label: '我該如何面對這段關係？', sampleQuestion: '我該如何面對這段關係？', spreadId: 'l5', reason: '五張牌組能看見雙方互動反應與環境因素，協助你找到合適的應對步調。' },
+                { id: 'l_love_8', topic: '02 感情關係', label: '我三個月內有機會遇到新的對象嗎？', sampleQuestion: '我三個月內有機會遇到新的對象嗎？', spreadId: 'l3', reason: '三張牌組能串聯三個月內的社交契機、互動過程與感情動向。' },
+                { id: 'l_love_other', topic: '02 感情關係', label: '其他問題（自行輸入）', sampleQuestion: '', isCustom: true, spreadId: 'l3', reason: '已為你保留自由輸入空間，並預設推薦雷諾曼三張牌組，你也可自由更換牌陣。' },
+
+                // 03 人際關係
+                { id: 'l_rel_1', topic: '03 人際關係', label: '他對我的看法是什麼？', sampleQuestion: '他對我的看法是什麼？', spreadId: 'l2', reason: '二張牌組能直接映照對方對你的印象主軸與補充線索。' },
+                { id: 'l_rel_2', topic: '03 人際關係', label: '他目前如何看待我們的關係？', sampleQuestion: '他目前如何看待我們的關係？', spreadId: 'l3', reason: '三張牌組能具體呈現對方看待這段人際連結的狀態與互動線索。' },
+                { id: 'l_rel_3', topic: '03 人際關係', label: '我與對方三個月內的關係互動與發展如何？', sampleQuestion: '我與對方三個月內的關係互動與發展如何？', spreadId: 'l3', reason: '三張牌組能串聯彼此互動的起因、過程與三個月內的發展畫面。' },
+                { id: 'l_rel_4', topic: '03 人際關係', label: '對方三個月內是否會主動聯絡？', sampleQuestion: '對方三個月內是否會主動聯絡？', spreadId: 'l3', reason: '三張牌組能映照對方的近期動向與三個月內主動聯繫的線索。' },
+                { id: 'l_rel_5', topic: '03 人際關係', label: '我在這段關係中扮演什麼角色？', sampleQuestion: '我在這段關係中扮演什麼角色？', spreadId: 'l2', reason: '二張牌組能簡潔點出你在這段人際互動中的核心位置與作用。' },
+                { id: 'l_rel_6', topic: '03 人際關係', label: '我與同事的相處狀況如何？', sampleQuestion: '我與同事的相處狀況如何？', spreadId: 'l3', reason: '三張牌組能呈現職場人際互動的氛圍與近期變化線索。' },
+                { id: 'l_rel_7', topic: '03 人際關係', label: '我該如何改善目前的人際關係？', sampleQuestion: '我該如何改善目前的人際關係？', spreadId: 'l5', reason: '五張牌組能全面檢視情境背景、核心問題與外在互動反應，找出改善方向。' },
+                { id: 'l_rel_other', topic: '03 人際關係', label: '其他問題（自行輸入）', sampleQuestion: '', isCustom: true, spreadId: 'l3', reason: '已為你保留自由輸入空間，並預設推薦雷諾曼三張牌組，你也可自由更換牌陣。' },
+
+                // 04 工作方向
+                { id: 'l_work_1', topic: '04 工作方向', label: '我目前的工作狀態如何？', sampleQuestion: '我目前的工作狀態如何？', spreadId: 'l2', reason: '二張牌組能快速捕捉當下工作主軸與近期提醒線索。' },
+                { id: 'l_work_2', topic: '04 工作方向', label: '這份工作適合我嗎？', sampleQuestion: '這份工作適合我嗎？', spreadId: 'l3', reason: '三張牌組能呈現這份工作的基礎狀態、實際互動過程與階段結果。' },
+                { id: 'l_work_3', topic: '04 工作方向', label: '三個月內的求職與轉職機會如何？', sampleQuestion: '三個月內的求職與轉職機會如何？', spreadId: 'l5', reason: '五張牌組能完整展開目前工作背景、三個月內的求職變動近因與延伸走向。' },
+                { id: 'l_work_4', topic: '04 工作方向', label: '我三個月內的職涯與未來發展如何？', sampleQuestion: '我三個月內的職涯與未來發展如何？', spreadId: 'l5', reason: '五張牌組能從情境背景、核心畫面到三個月內的延伸趨勢，呈現較完整的職涯脈絡。' },
+                { id: 'l_work_5', topic: '04 工作方向', label: '目前的工作有哪些機會與挑戰？', sampleQuestion: '目前的工作有哪些機會與挑戰？', spreadId: 'l3', reason: '三張牌組能具體描繪眼前的機會切入點、挑戰過程與階段落點。' },
+                { id: 'l_work_6', topic: '04 工作方向', label: '三個月內適合往哪個方向未來發展？', sampleQuestion: '三個月內適合往哪個方向未來發展？', spreadId: 'l5', reason: '五張牌組能協助看清周邊資源、外在互動與三個月內的未來延伸走向。' },
+                { id: 'l_work_other', topic: '04 工作方向', label: '其他問題（自行輸入）', sampleQuestion: '', isCustom: true, spreadId: 'l3', reason: '已為你保留自由輸入空間，並預設推薦雷諾曼三張牌組，你也可自由更換牌陣。' }
+            ]
+        };
+
+        function getSpreadsForDeck(deckType) {
+            return deckType === 'tarot' ? TAROT_SPREADS : LENORMAND_SPREADS;
+        }
+
+        /* =========================================================================
+           全域狀態與導航
+           ========================================================================= */
+        const appState = {
+            currentView: 'home',
+            drawDeckType: 'tarot',
+            guidedTopic: '01 自我探索',
+            guidedPurposeId: 't_self_1',
+            isAnnualMode: false,
+            guidedExpanded: true,
+            drawSpreadId: 't1',
+            question: '',
+            optionA: '',
+            optionB: '',
+            drawnCards: [],
+            isShuffling: false,
+            shuffleTimers: [],
+            lastCompletedResult: null
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateNavHighlight('home');
+            applyDeckThemeUI('tarot');
+            syncDirectionsForDeckAndTopic(false);
+            renderGuidedExplorer();
+            renderDrawSpreadOptions();
+            loadLatestResultFromStorage();
+        });
+
+        function navigateTo(viewName) {
+            appState.currentView = viewName;
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.getElementById('mobile-menu').classList.add('hidden');
+            updateNavHighlight(viewName);
+
+            if (viewName === 'reading') {
+                syncBookingTemplateWithDeck();
+                const btnAttach = document.getElementById('btn-attach-draw');
+                if (appState.lastCompletedResult && btnAttach) {
+                    btnAttach.classList.remove('hidden');
+                }
+            }
+
+            if (viewName === 'draw') {
+                // 每次從導航進入「線上抽牌」時，先顯示獨立的牌組選擇頁（若正在看結果或已指定引導則不重置）
+                const setupVisible = !document.getElementById('draw-setup-box').classList.contains('hidden');
+                const resVisible = !document.getElementById('draw-result-box').classList.contains('hidden');
+                const flipVisible = !document.getElementById('draw-flip-box').classList.contains('hidden');
+                const interVisible = !document.getElementById('draw-interactive-box').classList.contains('hidden');
+                if (!setupVisible && !resVisible && !flipVisible && !interVisible) {
+                    backToDeckSelection(false);
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function proceedWithDeck(type) {
+            setDrawDeckType(type);
+            const deckSelectBox = document.getElementById('draw-deck-select-box');
+            const setupBox = document.getElementById('draw-setup-box');
+            if (deckSelectBox) deckSelectBox.classList.add('hidden');
+            if (setupBox) setupBox.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function openGuidedExplorerModal() {
+            renderGuidedExplorer();
+            const modal = document.getElementById('guide-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function setGuidedDeckType(type) {
+            setDrawDeckType(type);
+        }
+
+        function applyGuideAndGoToDeck() {
+            closeGuideModal();
+            navigateTo('draw');
+            const deckSelectBox = document.getElementById('draw-deck-select-box');
+            const setupBox = document.getElementById('draw-setup-box');
+            const interBox = document.getElementById('draw-interactive-box');
+            const flipBox = document.getElementById('draw-flip-box');
+            const resBox = document.getElementById('draw-result-box');
+
+            if (deckSelectBox) deckSelectBox.classList.add('hidden');
+            if (interBox) interBox.classList.add('hidden');
+            if (flipBox) flipBox.classList.add('hidden');
+            if (resBox) resBox.classList.add('hidden');
+            if (setupBox) setupBox.classList.remove('hidden');
+            renderDrawSpreadOptions();
+            updateChoiceOptionsVisibility();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startGuidedFromHome() {
+            openGuidedExplorerModal();
+        }
+
+        function backToDeckSelection(scroll = true) {
+            clearShuffleTimers();
+            appState.isShuffling = false;
+            appState.drawnCards = [];
+            const deckSelectBox = document.getElementById('draw-deck-select-box');
+            const setupBox = document.getElementById('draw-setup-box');
+            const interBox = document.getElementById('draw-interactive-box');
+            const flipBox = document.getElementById('draw-flip-box');
+            const resBox = document.getElementById('draw-result-box');
+
+            if (setupBox) setupBox.classList.add('hidden');
+            if (interBox) interBox.classList.add('hidden');
+            if (flipBox) flipBox.classList.add('hidden');
+            if (resBox) resBox.classList.add('hidden');
+            if (deckSelectBox) deckSelectBox.classList.remove('hidden');
+
+            if (scroll) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateNavHighlight(activeView) {
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isMatch = btn.getAttribute('data-nav') === activeView;
+                btn.className = isMatch
+                    ? 'nav-link px-3.5 py-2 rounded-lg text-sm font-semibold tracking-wider bg-coffee text-cream shadow-sm transition-all'
+                    : 'nav-link px-3.5 py-2 rounded-lg text-sm font-medium tracking-wider text-coffee hover:bg-cream-deep transition-all';
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                const isMatch = btn.getAttribute('data-nav') === activeView;
+                btn.className = isMatch
+                    ? 'mobile-nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold tracking-wider bg-coffee text-cream'
+                    : 'mobile-nav-link w-full text-left px-4 py-2.5 rounded-lg text-sm tracking-wider text-coffee hover:bg-cream';
+            });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        /* =========================================================================
+           完整牌庫資料（78張偉特塔羅 ＋ 36張經典雷諾曼）與圖片對照
+           ========================================================================= */
+        const RWS_WIKI_BASE = 'https://upload.wikimedia.org/wikipedia/commons/';
+        const TAROT_WIKI_PATHS = {
+            t0: '9/90/RWS_Tarot_00_Fool.jpg', t1: 'd/de/RWS_Tarot_01_Magician.jpg', t2: '8/88/RWS_Tarot_02_High_Priestess.jpg',
+            t3: 'd/d2/RWS_Tarot_03_Empress.jpg', t4: 'c/c3/RWS_Tarot_04_Emperor.jpg', t5: '8/8d/RWS_Tarot_05_Hierophant.jpg',
+            t6: 'd/db/RWS_Tarot_06_Lovers.jpg', t7: '9/9b/RWS_Tarot_07_Chariot.jpg', t8: 'f/f5/RWS_Tarot_08_Strength.jpg',
+            t9: '4/4d/RWS_Tarot_09_Hermit.jpg', t10: '3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg', t11: 'e/e0/RWS_Tarot_11_Justice.jpg',
+            t12: '2/2b/RWS_Tarot_12_Hanged_Man.jpg', t13: 'd/d7/RWS_Tarot_13_Death.jpg', t14: 'f/f8/RWS_Tarot_14_Temperance.jpg',
+            t15: '5/55/RWS_Tarot_15_Devil.jpg', t16: '5/53/RWS_Tarot_16_Tower.jpg', t17: 'd/db/RWS_Tarot_17_Star.jpg',
+            t18: '7/7f/RWS_Tarot_18_Moon.jpg', t19: '1/17/RWS_Tarot_19_Sun.jpg', t20: 'd/dd/RWS_Tarot_20_Judgement.jpg',
+            t21: 'f/ff/RWS_Tarot_21_World.jpg',
+            w1: '1/11/Wands01.jpg', w2: '0/0f/Wands02.jpg', w3: 'f/ff/Wands03.jpg', w4: 'a/a4/Wands04.jpg',
+            w5: '9/9d/Wands05.jpg', w6: '3/3b/Wands06.jpg', w7: 'e/e4/Wands07.jpg', w8: '6/6b/Wands08.jpg',
+            w9: '4/4d/Tarot_Nine_of_Wands.jpg', w10: '0/0b/Wands10.jpg', w11: '6/6a/Wands11.jpg', w12: '1/16/Wands12.jpg',
+            w13: '0/0d/Wands13.jpg', w14: 'c/ce/Wands14.jpg',
+            c1: '3/36/Cups01.jpg', c2: 'f/f8/Cups02.jpg', c3: '7/7a/Cups03.jpg', c4: '3/35/Cups04.jpg',
+            c5: 'd/d7/Cups05.jpg', c6: '1/17/Cups06.jpg', c7: 'a/ae/Cups07.jpg', c8: '6/60/Cups08.jpg',
+            c9: '2/24/Cups09.jpg', c10: '8/84/Cups10.jpg', c11: 'a/ad/Cups11.jpg', c12: 'f/fa/Cups12.jpg',
+            c13: '6/62/Cups13.jpg', c14: '0/04/Cups14.jpg',
+            s1: '1/1a/Swords01.jpg', s2: '9/9e/Swords02.jpg', s3: '0/02/Swords03.jpg', s4: 'b/bf/Swords04.jpg',
+            s5: '2/23/Swords05.jpg', s6: '2/29/Swords06.jpg', s7: '3/34/Swords07.jpg', s8: 'a/a7/Swords08.jpg',
+            s9: '2/2f/Swords09.jpg', s10: 'd/d4/Swords10.jpg', s11: '4/4c/Swords11.jpg', s12: 'b/b0/Swords12.jpg',
+            s13: 'd/d4/Swords13.jpg', s14: '3/33/Swords14.jpg',
+            p1: 'f/fd/Pents01.jpg', p2: '9/9f/Pents02.jpg', p3: '4/42/Pents03.jpg', p4: '3/35/Pents04.jpg',
+            p5: '9/96/Pents05.jpg', p6: 'a/a6/Pents06.jpg', p7: '6/6a/Pents07.jpg', p8: '4/49/Pents08.jpg',
+            p9: 'f/f0/Pents09.jpg', p10: '4/42/Pents10.jpg', p11: 'e/ec/Pents11.jpg', p12: 'd/d5/Pents12.jpg',
+            p13: '8/88/Pents13.jpg', p14: '1/1c/Pents14.jpg'
+        };
+
+        const TAROT_CARDS = [
+            { id: "t0", num: "0", name: "愚者", en: "THE FOOL", keywords: ["純真起點", "信任直覺", "無畏出發"], coreMean: "愚者象徵一段不受過去經驗束縛的全新起點。它提醒你，人生很多美好的風景並不是在準備到百分之百才出現的，而是當你願意帶著純粹的好奇心邁出第一步時，風才會開始托起你。若感到猶豫，不妨試著卸下對結果的過度預設，允許自己以初學者的姿態去體驗當下。", reflection: "如果不用擔心失敗，此刻你最想嘗試的一件事是什麼？" },
+            { id: "t1", num: "I", name: "魔術師", en: "THE MAGICIAN", keywords: ["顯化力量", "資源具足", "專注創造"], coreMean: "魔術師代表你已經具備把想法化為現實的所有元素——行動的熱情、溝通的語言、清晰的思緒與務實的資源。此刻最重要的不是向外尋找缺少什麼，而是把分散的注意力收攏回同一個焦點，相信自己的創造力並著手開始。", reflection: "你手邊已經擁有哪些可以立刻運用的小優勢？" },
+            { id: "t2", num: "II", name: "女祭司", en: "THE HIGH PRIESTESS", keywords: ["內在直覺", "靜心洞察", "溫柔留白"], coreMean: "女祭司邀請你暫時退後一步，從外界的喧囂與他人意見中抽離，回到內心最安靜的深處。很多事情的真相與答案並不是靠急著追問得來的，而是在你允許自己保持留白、靜靜觀察時，內在直覺自然會為你浮現清晰的輪廓。", reflection: "當環境安靜下來時，你的直覺正在對你低語什麼？" },
+            { id: "t3", num: "III", name: "皇后", en: "THE EMPRESS", keywords: ["豐盛滋養", "溫柔接納", "愛的流動"], coreMean: "皇后帶來如同大地般溫柔、包容與豐盛滋養的能量。她提醒你放慢急促的步調，把注意力放回身體的感受與日常的美好之中。當你懂得先好好照顧自己、接納自己的情緒與需求，愛與順流便會自然而然地圍繞著你。", reflection: "今天你可以用什麼方式溫柔地寵愛自己？" },
+            { id: "t4", num: "IV", name: "皇帝", en: "THE EMPEROR", keywords: ["穩固根基", "清晰界線", "自律秩序"], coreMean: "皇帝象徵穩定、秩序與清晰的心理界線。當生活或關係讓你感到浮動不安時，這張牌提醒你為自己建立穩固的原則與結構，清楚分辨哪些是你的責任、哪些不是。當內在有了堅定的支點，外在的混亂便無法輕易動搖你。", reflection: "在目前的生活裡，哪裡需要建立更清晰的心理界線？" },
+            { id: "t5", num: "V", name: "教皇", en: "THE HIEROPHANT", keywords: ["智慧指引", "信念價值", "踏實累積"], coreMean: "教皇代表內在信念、傳統經驗的傳承與踏實的累積。它邀請你回頭檢視自己真正認同的核心價值，而不是盲目跟隨外界的流行標準；同時也象徵透過深入閱讀、自我對話或向值得信任的人請益，能為你帶來安穩的方向感。", reflection: "你內心最堅定守護的核心價值是什麼？" },
+            { id: "t6", num: "VI", name: "戀人", en: "THE LOVERS", keywords: ["靈魂共鳴", "真誠選擇", "關係和諧"], coreMean: "戀人不僅象徵人與人之間真誠的共鳴與連結，更代表面對重要選擇時「忠於內心」的勇氣。它提醒你不要為了迎合外界期待或維持表面和平而勉強自己，真正的和諧始於你願意對自己的真實感受保持百分之百的誠實。", reflection: "面對眼前的選擇，哪一個方向讓你感到最真實心安？" },
+            { id: "t7", num: "VII", name: "戰車", en: "THE CHARIOT", keywords: ["堅定意志", "突破前行", "專注目標"], coreMean: "戰車代表凝聚意志力、駕馭內在拉扯並向前推進的力量。生活中難免同時存在想衝刺與想退縮的兩種聲音，這張牌提醒你不必消滅任何一方，而是用清醒的方向感安撫並整合它們，專注於眼前的目標穩步突破。", reflection: "當內心出現兩種拉扯時，你希望由哪股力量帶領前行？" },
+            { id: "t8", num: "VIII", name: "力量", en: "STRENGTH", keywords: ["溫柔堅定", "內在勇氣", "以柔克剛"], coreMean: "力量牌展現的不是硬碰硬的對抗，而是以溫柔與耐心馴服內在焦慮的深層勇氣。它提醒你，真正的強大來自於接納自己的脆弱與不安，不對自己過度苛責，用理解與陪伴去化解眼前的阻力。", reflection: "如果把脆弱當作朋友，你想對現在的自己說什麼？" },
+            { id: "t9", num: "IX", name: "隱士", en: "THE HERMIT", keywords: ["向內探索", "靜心沉澱", "智慧提燈"], coreMean: "隱士象徵一段向內探尋與靜心沉澱的時光。當外在資訊過多讓你感到迷惘時，暫時關掉外界的雜音、為自己保留一段安靜獨處的空間，你內心提著的那盞微光就足以照亮腳下的下一步。", reflection: "在安靜獨處的時刻，你看見了哪些平時忽略的細節？" },
+            { id: "t10", num: "X", name: "命運之輪", en: "WHEEL OF FORTUNE", keywords: ["契機轉折", "順流而行", "週期更迭"], coreMean: "命運之輪提醒你生命就像四季更迭般處於流動之中，新的契機與轉折正在悄悄醞釀。無論現在處於順境或盤整期，保持敞開與彈性、不死守舊有劇本，就能在變化來臨時順利接住屬於你的好運。", reflection: "面對生活中的變化，你是否願意信任順流的力量？" },
+            { id: "t11", num: "XI", name: "正義", en: "JUSTICE", keywords: ["公平平衡", "清醒抉擇", "真誠面對"], coreMean: "正義象徵清醒的覺察、因果平衡與對自己誠實的態度。它邀請你卸下情緒濾鏡，客觀檢視付出與回報是否對等，並提醒你當你的每一個決定都與內在良知對齊時，心靈自然會迎來平靜與踏實。", reflection: "在目前這件事上，你是否對自己保持百分之百的誠實？" },
+            { id: "t12", num: "XII", name: "倒吊人", en: "THE HANGED MAN", keywords: ["換位思考", "靜心等待", "放下執著"], coreMean: "倒吊人代表一段看似停滯、實則正在醞釀內在轉化的過渡期。當你發現用力推卻推不動時，這張牌邀請你鬆開對控制權的執著，試著倒過來看待眼前的局勢——只要視角轉換了，原本的困局就會變成意想不到的禮物。", reflection: "如果換一個角度看待眼前的停滯，它想教會你什麼？" },
+            { id: "t13", num: "XIII", name: "死神", en: "DEATH", keywords: ["蛻變重生", "告別過去", "溫柔斷捨離"], coreMean: "死神象徵一個階段的圓滿落幕與深層蛻變。它不是恐嚇，而是溫柔地提醒你：某些舊習慣、舊關係或消耗你的執念已經完成使命，唯有願意合上這本舊書，生命才能為你遞上嶄新的一頁。", reflection: "有什麼舊習慣或舊情緒，是你今天準備好溫柔放下的？" },
+            { id: "t14", num: "XIV", name: "節制", en: "TEMPERANCE", keywords: ["身心調和", "療癒流動", "耐心融合"], coreMean: "節制帶來溫和療癒與重新校準節奏的能量。它提醒你不需要急著在一天之內解決所有問題，試著在忙碌與休息、理性與感性之間找到中庸之道，讓情緒像水一樣自然流動與調和。", reflection: "你的身心目前在哪一個面向最需要重新取得平衡？" },
+            { id: "t15", num: "XV", name: "惡魔", en: "THE DEVIL", keywords: ["覺察執念", "看見心牢", "誠實面對"], coreMean: "惡魔牌映照出我們內心深處的焦慮、過度依賴或「我沒有選擇」的錯覺。請仔細看，牌面上的鎖鏈其實是鬆動的——只要你願意誠實看見是什麼讓你感到受困，你隨時都擁有轉身離開、拿回主導權的自由。", reflection: "有什麼擔憂其實是你自己套在心上的無形鎖鏈？" },
+            { id: "t16", num: "XVI", name: "高塔", en: "THE TOWER", keywords: ["打破假象", "真相揭露", "重建契機"], coreMean: "高塔象徵舊有框架或表面平靜被突然打破的時刻。雖然震盪令人措手不及，但它的本質是幫你清理那些早已不再穩固、勉強支撐的結構，讓真實浮現，使你有機會重新建立更貼近內心的生活。", reflection: "如果舊有的框架被打破，你最想重新建立什麼？" },
+            { id: "t17", num: "XVII", name: "星星", en: "THE STAR", keywords: ["希望曙光", "深層療癒", "靈感泉湧"], coreMean: "星星代表風雨過後的清澈療癒與溫柔希望。它像夜空裡安靜閃爍的北極星，提醒你即使身處低潮，內在的靈感與美好願景從未熄滅；允許自己慢慢復原，你所期盼的曙光正在路上。", reflection: "在黑夜裡，哪一道微光一直陪伴著你走到現在？" },
+            { id: "t18", num: "XVIII", name: "月亮", en: "THE MOON", keywords: ["潛意識探索", "敏銳感受", "穿越迷霧"], coreMean: "月亮映照出潛意識裡細膩而朦朧的情緒波動。面對未知時感到不安與多慮是很自然的，這張牌提醒你不必在迷霧中急著下定論，先溫柔陪伴自己的敏感與直覺，等天亮後輪廓自然會清晰。", reflection: "面對未知的迷霧，你願意溫柔接納自己的不安嗎？" },
+            { id: "t19", num: "XIX", name: "太陽", en: "THE SUN", keywords: ["光明喜悅", "溫暖綻放", "純粹活力"], coreMean: "太陽帶來明朗、溫暖與充滿生命力的能量。它象徵事情逐漸走向清晰，也提醒你把目光放回生活中那些單純而真實的小喜悅上——你不需要向任何人證明什麼，做真實的自己就已經足夠發光。", reflection: "最近有哪一件微小卻真實的小事讓你由衷微笑？" },
+            { id: "t20", num: "XX", name: "審判", en: "JUDGEMENT", keywords: ["內在覺醒", "回應召喚", "寬恕釋懷"], coreMean: "審判代表靈魂的覺醒與與過去和解的時刻。過去走過的每一段路、甚至曾以為的繞路，如今都已沉澱為滋養你的養分；放下對過往的懊悔，勇敢回應內心真正渴望的方向。", reflection: "如果過去的經歷都是養分，它正呼喚你走向哪裡？" },
+            { id: "t21", num: "XXI", name: "世界", en: "THE WORLD", keywords: ["圓滿達成", "整合和諧", "自在完整"], coreMean: "世界象徵一段重要旅程的階段性圓滿與內在整合。你所經歷的喜怒哀樂正在拼湊成完整的風景，請好好肯定一路走來的自己，在自在與從容中準備迎接下一個更高層次的循環。", reflection: "回頭看這段旅程，你最想感謝一路堅持的自己什麼？" },
+            { id: "w1", num: "Ace", name: "權杖王牌", en: "ACE OF WANDS", keywords: ["熱情燃起", "全新靈感", "行動契機"], coreMean: "權杖王牌象徵一股純粹的熱情與全新靈感正在心中點燃。它提醒你把握這份讓你眼睛發亮的衝動，不必等萬事俱備，先跨出實踐的第一小步，行動本身就會帶來源源不絕的動力。", reflection: "此刻有什麼念頭讓你眼裡發光？" },
+            { id: "w2", num: "2", name: "權杖二", en: "TWO OF WANDS", keywords: ["遠景規劃", "人生抉擇", "跨出舒適圈"], coreMean: "權杖二描繪站在高處眺望遠方的時刻，象徵對未來的規劃與跨出舒適圈的思考。你已經累積了穩定的基礎，現在正是拉高視野、思考接下來想往哪片更遼闊的風景前進的時候。", reflection: "如果視野放寬到一年後，你希望自己現在做出什麼決定？" },
+            { id: "w3", num: "3", name: "權杖三", en: "THREE OF WANDS", keywords: ["遠方收成", "拓展合作", "展望未來"], coreMean: "權杖三象徵你過去播下的種子與努力正在逐漸發酵，新的合作契機與更寬廣的發展正在向你靠近。保持耐心與開放的視野，靜待屬於你的好消息靠岸。", reflection: "你正在等待哪一艘船載著好消息靠岸？" },
+            { id: "w4", num: "4", name: "權杖四", en: "FOUR OF WANDS", keywords: ["穩定歸屬", "社群歡聚", "安居樂業"], coreMean: "權杖四帶來穩定、和諧與心靈歸屬感的能量。它提醒你在忙碌推進之餘，為自己留一處能徹底放鬆呼吸的安全角落，並與真正支持你的人分享階段性的喜悅。", reflection: "什麼樣的環境或人際互動能帶給你真正的歸屬感？" },
+            { id: "w5", num: "5", name: "權杖五", en: "FIVE OF WANDS", keywords: ["意見碰撞", "良性競爭", "突破僵局"], coreMean: "權杖五反映出外在環境或內心想法中的不同聲音與碰撞。這些拉扯並非要消耗你，而是提醒你在多元觀點中釐清自己真正堅持的方向，不被無謂的喧鬧帶偏節奏。", reflection: "面對不同的聲音，你如何守住內心的平靜？" },
+            { id: "w6", num: "6", name: "權杖六", en: "SIX OF WANDS", keywords: ["凱旋而歸", "受到肯定", "自信提升"], coreMean: "權杖六象徵努力被看見、獲得肯定與自信心提升的時刻。即使外界的掌聲尚未完全響起，也請先為那個一路默默堅持、不輕易放棄的自己好好鼓掌。", reflection: "最近有哪一件小成就是值得你好好肯定自己的？" },
+            { id: "w7", num: "7", name: "權杖七", en: "SEVEN OF WANDS", keywords: ["堅守立場", "捍衛界線", "不屈不撓"], coreMean: "權杖七代表在面對外界質疑或壓力時，依然選擇站穩立場、守護內心原則的勇氣。你擁有足夠的底氣捍衛自己在乎的事物，同時也別忘了適時允許信任的人為你分擔。", reflection: "在這件事上，你最想守護的底線是什麼？" },
+            { id: "w8", num: "8", name: "權杖八", en: "EIGHT OF WANDS", keywords: ["快速進展", "訊息抵達", "順暢流動"], coreMean: "權杖八象徵能量阻滯散去、事情進入快速推進與訊息頻繁往來的階段。當好消息或機會順勢流向你時，保持思緒輕盈與專注，就能優雅地乘風前行。", reflection: "當機會快速流動時，你準備好順勢而為嗎？" },
+            { id: "w9", num: "9", name: "權杖九", en: "NINE OF WANDS", keywords: ["經驗防備", "堅持到底", "最後一哩路"], coreMean: "權杖九描繪歷經風雨後依然堅守陣地的身影。你過去的經驗讓你變得謹慎，雖然有些疲憊，但距離目標只剩最後一哩路；試著卸下過度的緊繃，相信自己已經足夠有韌性。", reflection: "有哪些防備心其實已經不再需要背負了？" },
+            { id: "w10", num: "10", name: "權杖十", en: "TEN OF WANDS", keywords: ["承擔過重", "責任壓頂", "負重前行"], coreMean: "權杖十提醒你檢視肩上是否背負了太多不屬於自己的責任與期待。當重擔遮擋了前方的視線，適時放下幾根木柴、學會求助與分配，你才能走得更長遠也更自在。", reflection: "你肩上的重擔中，有哪幾件其實不屬於你的責任？" },
+            { id: "w11", num: "Page", name: "權杖侍者", en: "PAGE OF WANDS", keywords: ["好奇探索", "新消息", "冒險精神"], coreMean: "權杖侍者帶著純真的好奇心與探索熱情，往往預示著令人振奮的新消息或新靈感。保持初學者的開放心態去嘗試與發問，你會在探索中發現意想不到的樂趣。", reflection: "有什麼新領域正勾起你的好奇心？" },
+            { id: "w12", num: "Knight", name: "權杖騎士", en: "KNIGHT OF WANDS", keywords: ["熱血行動", "勇敢冒險", "強烈衝勁"], coreMean: "權杖騎士充滿說走就走的行動力與無畏的衝勁。這股熱情能幫你快速打破停滯，但同時也溫柔提醒你在全速前進之前，先確認方向是否與內心羅盤一致。", reflection: "在滿腔熱血往前衝之前，你是否確認過方向？" },
+            { id: "w13", num: "Queen", name: "權杖女王", en: "QUEEN OF WANDS", keywords: ["自信迷人", "獨立自主", "溫暖領導"], coreMean: "權杖女王展現出自信、獨立且溫暖大方的生命狀態。她提醒你不需要刻意模仿別人的光芒，當你真誠接納自己的獨特並帶著熱情生活時，自然會吸引同頻的美好靠近。", reflection: "你身上最獨特、最不需要向別人證明的光芒是什麼？" },
+            { id: "w14", num: "King", name: "權杖國王", en: "KING OF WANDS", keywords: ["遠見領導", "宏觀決策", "榮譽擔當"], coreMean: "權杖國王象徵成熟的遠見、果斷的決策力與掌控人生方向的格局。當你願意把視角拉高、看清大局而非糾結於眼前瑣碎時，你便能穩健地為自己掌舵。", reflection: "如果由你掌舵，你希望把這艘船開往什麼樣的願景？" },
+            { id: "c1", num: "Ace", name: "聖杯王牌", en: "ACE OF CUPS", keywords: ["心靈滿溢", "純粹的愛", "情感新起點"], coreMean: "聖杯王牌象徵情感與靈感泉水的湧現，代表一段充滿善意、療癒與心靈滋養的新起點。它提醒你先讓溫柔的愛流進自己的心杯裡，當內心滿溢時，愛自然會流向關係之中。", reflection: "此刻你的心杯裡裝滿了什麼樣的情緒？" },
+            { id: "c2", num: "2", name: "聖杯二", en: "TWO OF CUPS", keywords: ["心靈契合", "平等合作", "雙向奔赴"], coreMean: "聖杯二描繪兩顆心靈在平等與尊重中真誠交會的畫面。無論是感情、友情或合作關係，都指向雙向的傾聽、理解與默契，提醒你用坦誠去回應彼此的心意。", reflection: "在這段關係中，彼此的付出與傾聽是否平衡？" },
+            { id: "c3", num: "3", name: "聖杯三", en: "THREE OF CUPS", keywords: ["摯友歡聚", "分享喜悅", "社群支持"], coreMean: "聖杯三象徵與同頻摯友相聚、分享心事與獲得情感支持的溫暖時刻。當你感到疲憊時，不妨向信任的朋友敞開心扉，真誠的陪伴本身就是最好的療癒。", reflection: "有哪些朋友是在你疲憊時能讓你安心做自己的？" },
+            { id: "c4", num: "4", name: "聖杯四", en: "FOUR OF CUPS", keywords: ["心靈倦怠", "沉思內省", "抗拒新機會"], coreMean: "聖杯四反映出心靈暫時的倦怠與向內退縮。允許自己安靜沉思是好的，但這張牌也溫柔提醒你：別因為害怕失望而低頭緊閉心門，抬頭看看身邊其實正有新的善意遞向你。", reflection: "你是否因為害怕失望，而忽略了眼前遞來的善意？" },
+            { id: "c5", num: "5", name: "聖杯五", en: "FIVE OF CUPS", keywords: ["失落悲傷", "緬懷過去", "遺憾釋放"], coreMean: "聖杯五描繪凝視著打翻的杯子而感到失落的時刻。悲傷與遺憾需要被溫柔看見，但當你準備好時，請記得轉過身——你身後依然站著兩個滿滿的聖杯，象徵你仍擁有的珍貴資源與希望。", reflection: "在關注失去的同時，你身後還保留著哪些珍貴的擁有？" },
+            { id: "c6", num: "6", name: "聖杯六", en: "SIX OF CUPS", keywords: ["童心未泯", "溫馨回憶", "純真療癒"], coreMean: "聖杯六帶來純真、善意與溫暖回憶的滋養。它可能象徵與舊人重逢、想起初心，或是提醒你用更單純不設防的眼光看待生活，把過去的溫暖轉化為前行的力量。", reflection: "童年時期最單純快樂的記憶，能帶給現在的你什麼力量？" },
+            { id: "c7", num: "7", name: "聖杯七", en: "SEVEN OF CUPS", keywords: ["幻想過多", "選擇障礙", "迷失方向"], coreMean: "聖杯七象徵眼前出現許多令人憧憬的選項與想像，卻也容易讓人陷入猶豫與迷惘。它提醒你撥開不切實際的幻想迷霧，回到內心最真實的需求，選出能讓你踏實安心的那一個。", reflection: "在眾多誘人的選項中，哪一個才是你真正需要的？" },
+            { id: "c8", num: "8", name: "聖杯八", en: "EIGHT OF CUPS", keywords: ["尋求意義", "主動轉身", "心靈追尋"], coreMean: "聖杯八描繪在夜色中主動轉身離開既有累積、去追尋更高心靈意義的身影。當某段關係或狀態已不再滋養你的靈魂時，勇敢轉身不是逃避，而是對自己更深層的誠實。", reflection: "有什麼關係或狀態，你其實心裡早已準備好轉身離開？" },
+            { id: "c9", num: "9", name: "聖杯九", en: "NINE OF CUPS", keywords: ["願望成真", "知足常樂", "心靈富足"], coreMean: "聖杯九象徵內心的滿足、階段性心願的實現與知足常樂的幸福感。它提醒你停下來感受自己已經擁有的美好，當你由衷感恩當下時，生活便會吸引更多豐盛。", reflection: "寫下三個你現在已經擁有、且值得感恩的小幸福。" },
+            { id: "c10", num: "10", name: "聖杯十", en: "TEN OF CUPS", keywords: ["圓滿幸福", "情感歸宿", "和諧喜悅"], coreMean: "聖杯十象征情感的圓滿和諧與心靈深處的歸屬感。它提醒你真正的幸福往往建立在日常的真誠交流與彼此扶持之上，心安之處便是你最溫暖的歸宿。", reflection: "你心目中最理想的情感歸宿是什麼模樣？" },
+            { id: "c11", num: "Page", name: "聖杯侍者", en: "PAGE OF CUPS", keywords: ["浪漫訊息", "直覺靈感", "赤子之心"], coreMean: "聖杯侍者象徵細膩的情感感知、靈感湧現與溫柔的訊息。它鼓勵你保持柔軟與好奇，傾聽心底那些看似微小的感動，往往藏著指引方向的重要線索。", reflection: "最近有什麼細微的感動觸動了你柔軟的心？" },
+            { id: "c12", num: "Knight", name: "聖杯騎士", en: "KNIGHT OF CUPS", keywords: ["浪漫追求", "溫柔陪伴", "情感邀約"], coreMean: "聖杯騎士帶著真摯的情懷與溫柔的邀約而來，象徵情感的表達、體貼的陪伴或追隨內心熱愛的行動。在感受浪漫的同時，也記得觀察行動背後的踏實與真心。", reflection: "在情感表達上，你更看重浪漫的言語還是踏實的陪伴？" },
+            { id: "c13", num: "Queen", name: "聖杯女王", en: "QUEEN OF CUPS", keywords: ["慈悲同理", "心靈療癒", "溫暖包容"], coreMean: "聖杯女王擁有深厚的同理心與溫柔包容的情緒智慧。她提醒你在傾聽與照顧身邊人的情緒之前，務必先為自己的心設立溫柔的界線，好好疼惜自己。", reflection: "在照顧別人情緒之前，你今天好好照顧自己的心了嗎？" },
+            { id: "c14", num: "King", name: "聖杯國王", en: "KING OF CUPS", keywords: ["成熟穩重", "情緒管理", "大度包容"], coreMean: "聖杯國王代表在情感波動中依然保持冷靜與慈悲的成熟力量。他提醒你不需要壓抑感受，而是允許情緒自然流過，成為自己內心最穩定、最溫厚的依靠。", reflection: "面對情緒波瀾時，你如何成為自己最穩定的依靠？" },
+            { id: "s1", num: "Ace", name: "寶劍王牌", en: "ACE OF SWORDS", keywords: ["思緒清晰", "突破盲點", "真相大白"], coreMean: "寶劍王牌象徵思緒撥雲見日、看清事情核心本質的清醒時刻。當你不再被情緒迷霧干擾，就能以清晰而真誠的洞察力突破盲點，做出明快的決定。", reflection: "當所有迷霧散去，你看見的最核心真相是什麼？" },
+            { id: "s2", num: "2", name: "寶劍二", en: "TWO OF SWORDS", keywords: ["兩難僵局", "逃避抉擇", "心靈封閉"], coreMean: "寶劍二描繪蒙上雙眼、在兩個選項之間維持表面平衡的僵局。它溫柔地提醒你，逃避決定雖然能暫時避免衝突，但唯有摘下眼罩誠實面對內心，僵局才會鬆動。", reflection: "你一直不敢面對的那個選擇，背後真正害怕的是什麼？" },
+            { id: "s3", num: "3", name: "寶劍三", en: "THREE OF SWORDS", keywords: ["心碎陣痛", "悲傷釋放", "療癒痛楚"], coreMean: "寶劍三映照出內心的失落、委屈或不被理解的刺痛。這張牌不是要讓你停留在傷痛裡，而是允許你誠實承認「我受傷了」，唯有讓眼淚與情緒釋放，傷口才能真正癒合。", reflection: "允許自己痛哭或傾訴之後，心裡是否多了一點空間？" },
+            { id: "s4", num: "4", name: "寶劍四", en: "FOUR OF SWORDS", keywords: ["身心休養", "閉關靜心", "暫停奔波"], coreMean: "寶劍四是一張溫柔的「暫停鍵」，提醒你最近思緒與神經已經太緊繃了。暫時放下對外的回應與奔波，給自己一段徹底放空與休養的時間，靈魂才能重新充電。", reflection: "你有多久沒有讓大腦徹底關機、安靜地休息了？" },
+            { id: "s5", num: "5", name: "寶劍五", en: "FIVE OF SWORDS", keywords: ["爭吵雙輸", "心機消耗", "切割關係"], coreMean: "寶劍五提醒你留意溝通中的過度防備或言語拉扯。有時候在爭論中贏了道理，卻消耗了彼此的溫度與信任；退一步遠離無謂的內耗，把力氣留給值得的人。", reflection: "在這場拉扯中，贏了道理卻輸掉溫度，真的是你要的嗎？" },
+            { id: "s6", num: "6", name: "寶劍六", en: "SIX OF SWORDS", keywords: ["度過風浪", "平靜啟航", "離開動盪"], coreMean: "寶劍六描繪小船載著你緩緩駛離波濤洶湧的水域，前往雖然未知但平靜安穩的彼岸。最混亂的風浪正在身後遠去，帶著這段經歷的體悟，安心迎接平靜的過渡期吧。", reflection: "你已經度過最艱難的風浪了，準備好迎接平靜的航程嗎？" },
+            { id: "s7", num: "7", name: "寶劍七", en: "SEVEN OF SWORDS", keywords: ["權宜應變", "默默耕耘", "巧妙策略"], coreMean: "寶劍七提醒你保持清醒的觀察與靈活的策略，不需把所有底牌都急著攤在陽光下；同時也邀請你檢視內心，是否有哪個真實想法連自己都還在迴避。", reflection: "在這件事上，有什麼是你還沒對自己坦誠的部分？" },
+            { id: "s8", num: "8", name: "寶劍八", en: "EIGHT OF SWORDS", keywords: ["作繭自縛", "受困盲點", "自我限制"], coreMean: "寶劍八象徵被腦海裡的擔憂、恐懼或「我做不到」的念頭困住。其實周圍的束縛並沒有想像中牢固，只要你願意摘下蒙住雙眼的恐懼，隨時都能跨出一步重獲自由。", reflection: "困住你的究竟是現實環境，還是腦海裡「我做不到」的念頭？" },
+            { id: "s9", num: "9", name: "寶劍九", en: "NINE OF SWORDS", keywords: ["深夜焦慮", "過度擔憂", "精神緊繃"], coreMean: "寶劍九反映出深夜裡反覆思索、過度擔憂與精神緊繃的狀態。許多讓你失眠的恐懼其實來自大腦的過度推演，天亮之後事情並沒那麼可怕，試著溫柔安撫緊繃的自己。", reflection: "深夜裡讓你反覆擔憂的事情，在陽光下真的有那麼可怕嗎？" },
+            { id: "s10", num: "10", name: "寶劍十", en: "TEN OF SWORDS", keywords: ["谷底重生", "徹底結束", "痛定思痛"], coreMean: "寶劍十象徵一段耗盡心力的狀態終於走到盡頭。雖然過程令人疲憊，但最深的黑夜已經過去，地平線正升起微光——從谷底起身之後，每一步都是向上的重生。", reflection: "當舊故事徹底落幕，你最想在空白的新頁寫下什麼？" },
+            { id: "s11", num: "Page", name: "寶劍侍者", en: "PAGE OF SWORDS", keywords: ["敏銳觀察", "好奇探索", "謹慎防範"], coreMean: "寶劍侍者代表敏銳的觀察力、求知慾與保持警覺的思維。它提醒你在下定論之前先收集完整資訊、客觀觀察，不被片面的猜測或傳言牽動情緒。", reflection: "在得出結論之前，你是否已經看清了事情的全貌？" },
+            { id: "s12", num: "Knight", name: "寶劍騎士", en: "KNIGHT OF SWORDS", keywords: ["迅雷行動", "直言不諱", "邏輯衝刺"], coreMean: "寶劍騎士象徵思緒清晰、直言不諱與高效率的行動力。這股果斷能幫你迅速解決難題，但也提醒你在表達真實想法時，為言語多留一分溫柔與緩衝。", reflection: "表達真實想法時，如何兼顧精準與溫柔？" },
+            { id: "s13", num: "Queen", name: "寶劍女王", en: "QUEEN OF SWORDS", keywords: ["獨立清醒", "智慧洞察", "明斷是非"], coreMean: "寶劍女王代表歷經思索後的獨立與清醒。她能不被情緒左右、客觀看清關係與局勢的本質，提醒你用智慧與清晰的界線溫柔而堅定地守護自己。", reflection: "歷經風雨後，你學會了用什麼樣清醒的眼光看待關係？" },
+            { id: "s14", num: "King", name: "寶劍國王", en: "KING OF SWORDS", keywords: ["公正智者", "絕對理性", "策略大局"], coreMean: "寶劍國王象徵冷靜的理性、公正的判斷與宏觀的策略思維。當你感到情緒混亂時，試著像一位客觀的旁觀智者般梳理現況，你會看見最清晰的解方。", reflection: "如果抽離個人情緒，像旁觀智者般看待現況，你會給自己什麼建議？" },
+            { id: "p1", num: "Ace", name: "金幣王牌", en: "ACE OF PENTACLES", keywords: ["物質豐盛", "踏實起步", "好運降臨"], coreMean: "金幣王牌象徵一份踏實的新契機、穩固的資源或長遠計畫的萌芽。它提醒你把心中的想法落實到具體的日常行動中，細心灌溉這顆種子，它將為你帶來穩定的豐收。", reflection: "你準備好為哪一個長遠目標種下踏實的第一顆種子？" },
+            { id: "p2", num: "2", name: "金幣二", en: "TWO OF PENTACLES", keywords: ["靈活應變", "多工平衡", "生活節奏"], coreMean: "金幣二描繪在起伏的海浪前靈活平衡兩枚金幣的身影。面對生活與工作中的多重任務，保持彈性與幽默感，適時調整優先順序，就能在變動中維持優雅的節奏。", reflection: "在忙碌的日常裡，你如何維持工作與身心的平衡？" },
+            { id: "p3", num: "3", name: "金幣三", en: "THREE OF PENTACLES", keywords: ["團隊合作", "專業肯定", "精雕細琢"], coreMean: "金幣三代表專業能力的累積、團隊間的良性合作與對細節的用心雕琢。你的踏實付出正逐漸被看見，透過與他人真誠交流與分工，能打造出更穩固的成果。", reflection: "你最引以為傲、並能為他人帶來價值的專業是什麼？" },
+            { id: "p4", num: "4", name: "金幣四", en: "FOUR OF PENTACLES", keywords: ["守成穩固", "安全感", "緊抓不放"], coreMean: "金幣四反映出對安全感的渴望，以及因害怕失去而緊抓現有資源不放的狀態。守成固然讓人安心，但過度緊握也會阻礙新的流動，試著在穩定與敞開之間取得平衡。", reflection: "你緊緊抓著不放的東西，究竟帶給你安全感還是束縛？" },
+            { id: "p5", num: "5", name: "金幣五", en: "FIVE OF PENTACLES", keywords: ["短暫匱乏", "孤單無助", "身心疲憊"], coreMean: "金幣五描繪寒風中感到匱乏、孤單或自我懷疑的時刻。請留意牌面後方那扇亮著暖光的窗戶——支持與轉機其實就在身邊，允許自己推開門求助或休息，你並不孤單。", reflection: "感到匱乏或孤單時，你願意推開門向信任的人求助嗎？" },
+            { id: "p6", num: "6", name: "金幣六", en: "SIX OF PENTACLES", keywords: ["施與受平衡", "貴人相助", "慷慨回饋"], coreMean: "金幣六象徵給予與接受之間的和諧流動。無論你此刻是獲得實質幫助的一方，或是有能力分享善意的一方，保持真誠與尊重的平衡，溫暖便會循環不息。", reflection: "在付出與接受之間，你是否允許自己心安理得地接受善意？" },
+            { id: "p7", num: "7", name: "金幣七", en: "SEVEN OF PENTACLES", keywords: ["耕耘等待", "中場盤點", "耐心守候"], coreMean: "金幣七是一張中場盤點與耐心守候的牌卡。你過去的耕耘已經在土裡扎根，雖然距離全面收成還需要一點時間發酵，但請肯定自己的累積，不疾不徐地調整方向即可。", reflection: "回顧過去幾個月的努力，有哪些收穫正在悄悄醞釀？" },
+            { id: "p8", num: "8", name: "金幣八", en: "EIGHT OF PENTACLES", keywords: ["專注匠心", "默默耕耘", "技能精進"], coreMean: "金幣八象徵專注於當下的匠心精神與日常練習的累積。不需要急著與別人比較速度，把注意力放回眼前正在打磨的事情上，每一天微小的精進都會成為你最堅實的底氣。", reflection: "有哪些每天累積的小練習，正在默默形塑更強大的你？" },
+            { id: "p9", num: "9", name: "金幣九", en: "NINE OF PENTACLES", keywords: ["豐盛獨立", "享受獨處", "優雅自主"], coreMean: "金幣九展現出內在與外在皆豐盛獨立、懂得享受高品質獨處的優雅狀態。它肯定你透過自身努力建立的生活質感，並邀請你好好欣賞這座屬於自己的花園。", reflection: "當你擁有獨處的自由時，你最喜歡如何度過一段專屬時光？" },
+            { id: "p10", num: "10", name: "金幣十", en: "TEN OF PENTACLES", keywords: ["長久基業", "家族圓滿", "安居樂業"], coreMean: "金幣十象徵長遠穩固的生活基礎、物質與情感的雙重安穩，以及與重要之人共享的踏實幸福。你正在為自己打造一份能經得起時間考驗的安穩風景。", reflection: "你希望為自己和重要的人打造什麼樣的長遠生活風景？" },
+            { id: "p11", num: "Page", name: "金幣侍者", en: "PAGE OF PENTACLES", keywords: ["踏實好學", "新技能", "實踐計畫"], coreMean: "金幣侍者帶著專注學習的態度與務實的新想法，往往預示著一項新技能的探索或踏實計畫的開端。把腦海中的憧憬化為一個具體可執行的小步驟，改變就會開始。", reflection: "有什麼實用的新技能或知識，是你一直想靜下心來學習的？" },
+            { id: "p12", num: "Knight", name: "金幣騎士", en: "KNIGHT OF PENTACLES", keywords: ["穩健踏實", "步步為營", "責任感強"], coreMean: "金幣騎士代表不急不躁、一步一腳印把事情做好的穩健力量。或許進度看起來不快，但只要方向正確，這份踏實與耐心會帶你抵達最可靠的目的地。", reflection: "哪一件重要的事需要你用不疾不徐的耐心穩穩推進？" },
+            { id: "p13", num: "Queen", name: "金幣女王", en: "QUEEN OF PENTACLES", keywords: ["居家溫馨", "務實照顧", "豐盛滋養"], coreMean: "金幣女王象徵務實而溫暖的照顧能力，懂得把日常起居、身心健康與生活細節打理得安穩舒適。好好吃飯、好好睡覺、溫柔照顧自己，就是此刻最強大的能量來源。", reflection: "最近你如何照顧自己的身體健康與日常起居？" },
+            { id: "p14", num: "King", name: "金幣國王", en: "KING OF PENTACLES", keywords: ["穩固豐盛", "成熟掌舵", "務實智慧"], coreMean: "金幣國王代表成熟的掌控感、穩固的資源基礎與令人安心的責任擔當。它肯定你累積的實力與智慧，並提醒真正的富足來自內在的踏實與對生活的熱愛。", reflection: "對你而言，真正的「富足」包含哪些元素？" }
+        ];
+
+        const LENORMAND_CARDS = [
+            { id: "l1", num: "01", name: "騎士", en: "RIDER", icon: "🐎", keywords: ["新消息", "快速抵達", "訪客與行動"], coreMean: "騎士是雷諾曼中代表速度、動態與新訊息的使者。它預示著一則消息、一通聯絡、一位訪客或一個新契機正在向你靠近，帶來打破停滯的流動感與行動推力。", reflection: "最近有什麼新消息或契機正在向你走來？" },
+            { id: "l2", num: "02", name: "四葉草", en: "CLOVER", icon: "🍀", keywords: ["小小幸運", "驚喜轉機", "輕鬆愉快"], coreMean: "四葉草象徵意想不到的小確幸、輕鬆的轉機與順心的時刻。它提醒你不需要把事情想得太沉重，保持敞開與輕盈的心情，就能在日常細節裡接住這份小幸運。", reflection: "今天生活裡出現了哪一件讓你會心一笑的小幸運？" },
+            { id: "l3", num: "03", name: "船", en: "SHIP", icon: "⛵", keywords: ["遠行探索", "渴望改變", "過渡與進展"], coreMean: "船象徵啟航、距離、探索未知與渴望突破現狀的心境。無論是實際的移動旅行，或是內心渴望前往新階段的過渡期，事情正帶著你離開熟悉水域、航向更遼闊的風景。", reflection: "你的心渴望前往哪一片未曾探索過的新風景？" },
+            { id: "l4", num: "04", name: "房子", en: "HOUSE", icon: "🏡", keywords: ["家庭安全", "穩定根基", "私人空間"], coreMean: "房子代表家庭、居住環境、內在安全感與穩固的基礎。它提醒你把重心放回最貼近生活與內心安穩的地方，為自己建立一個能徹底卸下防備、安心呼吸的歸屬空間。", reflection: "什麼樣的空間能讓你徹底卸下防備、感到安全？" },
+            { id: "l5", num: "05", name: "樹", en: "TREE", icon: "🌳", keywords: ["身心健康", "扎根成長", "長遠累積"], coreMean: "樹象徵生命力、身心健康與需要時間慢慢扎根的長遠發展。它提醒這件事急不得，就像大樹需要四季的滋養才能枝繁葉茂，請先照顧好自己的身心節奏。", reflection: "最近你的身體與心靈是否得到充足的休養與滋潤？" },
+            { id: "l6", num: "06", name: "雲", en: "CLOUDS", icon: "☁️", keywords: ["暫時迷茫", "思緒混亂", "烏雲終散"], coreMean: "雲代表暫時的困惑、看不清全貌或情緒上的陰霾。這張牌溫柔提醒你：雲霧只是暫時遮蔽視線，陽光一直都在雲層之上，不必在迷霧最濃時急著做重大決定。", reflection: "面對暫時的迷茫，你願意給自己一點時間等雲散嗎？" },
+            { id: "l7", num: "07", name: "蛇", en: "SNAKE", icon: "🐍", keywords: ["迂迴複雜", "直覺警覺", "智慧蛻變"], coreMean: "蛇提醒你留意表面之下的迂迴細節、複雜動機或需要繞路而行的狀況。保持敏銳的觀察力與智慧，不輕信表面說詞，你就能優雅地避開消耗並完成內在蛻變。", reflection: "在這件事上，是否有需要你多留一份心眼的細節？" },
+            { id: "l8", num: "08", name: "棺材", en: "COFFIN", icon: "⚰️", keywords: ["階段結束", "徹底放下", "休止與轉化"], coreMean: "棺材象徵某段狀態、關係模式或舊習慣的徹底休止與落幕。結束雖然帶著不捨，但唯有把舊容器騰空，全新的能量與故事才有機會走進你的生命裡。", reflection: "有什麼已經完成使命的事物，該溫柔地畫下句點了？" },
+            { id: "l9", num: "09", name: "花束", en: "BOUQUET", icon: "💐", keywords: ["讚美祝福", "美感喜悅", "友善禮物"], coreMean: "花束充滿善意、欣賞、邀請與美感愉悅的能量。它象徵令人開心的肯定、溫暖的人際互動或一份意外的禮物，提醒你敞開心胸收下生命遞來的這份祝福。", reflection: "今天你可以向身邊的誰送出一份真誠的讚美？" },
+            { id: "l10", num: "10", name: "鐮刀", en: "SCYTHE", icon: "🌾", keywords: ["果斷切割", "突發決定", "收割清理"], coreMean: "鐮刀象徵快速、果斷的決定或突如其來的轉折。它既代表收割成熟的果實，也提醒你對那些拖延已久、消耗精力的枝葉做出乾脆的取捨與清理。", reflection: "有什麼拖延已久的決定，需要你果斷做出取捨？" },
+            { id: "l11", num: "11", name: "鞭子", en: "WHIP", icon: "🪢", keywords: ["反覆拉扯", "溝通衝突", "內在自我苛責"], coreMean: "鞭子反映出重複發生的溝通拉扯、緊繃張力，或是內在對自己的嚴苛批判。它提醒你先停下來鬆開緊繃的弦，停止無止境的自我檢討或言語對抗。", reflection: "你是否正在用嚴苛的標準反覆鞭策自己？" },
+            { id: "l12", num: "12", name: "鳥", en: "BIRDS", icon: "🕊️", keywords: ["日常交談", "訊息往來", "思緒雀躍"], coreMean: "鳥象徵頻繁的對話、訊息往來、討論與心中細碎的掛念。把心裡盤旋的想法說出來，透過真誠而輕鬆的交談，許多擔憂會在交流中自然鬆動。", reflection: "有什麼心裡話是你需要找人好好聊一聊的？" },
+            { id: "l13", num: "13", name: "小孩", en: "CHILD", icon: "🌱", keywords: ["全新開始", "純真好奇", "微小萌芽"], coreMean: "小孩代表嶄新的起點、純真好奇的心態，或是一件剛剛萌芽的小事。它鼓勵你放下過去的成見與包袱，用初學者的開放眼光去體驗這個新開始。", reflection: "如果用初學者的純真眼光看待現在，會發現什麼？" },
+            { id: "l14", num: "14", name: "狐狸", en: "FOX", icon: "🦊", keywords: ["謹慎聰明", "工作策略", "自我保護"], coreMean: "狐狸代表敏銳的洞察、工作上的專業策略與聰明的自我保護。它提醒你在保持善良的同時，也要看清環境中的真實規則，懂得保護自己的時間與能量。", reflection: "在面對這件事時，你如何兼顧善良與聰明的自我保護？" },
+            { id: "l15", num: "15", name: "熊", en: "BEAR", icon: "🐻", keywords: ["守護力量", "財務資源", "權威支持"], coreMean: "熊象徵強大而穩重的守護力量、財務與資源的掌握，或是生命中具有影響力的重要人物。它提醒你相信自己內在穩如泰山的底氣，你擁有足夠的力量保護自己。", reflection: "你內在擁有什麼樣強大而穩重的力量可以依靠？" },
+            { id: "l16", num: "16", name: "星星", en: "STARS", icon: "✨", keywords: ["希望指引", "夢想藍圖", "靈感清晰"], coreMean: "星星代表清晰的願景、靈感指引與黑夜裡的希望微光。當你感到迷惘時，抬頭看看內心真正嚮往的夢想藍圖，它會為你指明安穩而清晰的方向。", reflection: "指引你繼續往前走的那顆北極星是什麼？" },
+            { id: "l17", num: "17", name: "送子鳥", en: "STORK", icon: "🦢", keywords: ["正向轉變", "升級移動", "新階段到來"], coreMean: "送子鳥象徵令人期待的正向轉變、環境遷移或生活狀態的升級。就像季節更迭帶來新氣象，你的處境正朝著更輕盈、更貼近期待的方向移動。", reflection: "你正準備好迎接生活裡的哪一項正向轉變？" },
+            { id: "l18", num: "18", name: "狗", en: "DOG", icon: "🐕", keywords: ["忠誠陪伴", "信任摯友", "真誠支持"], coreMean: "狗代表值得信賴的朋友、忠誠的陪伴與不離不棄的真誠支持。它提醒你你並不孤單，身邊存在著願意傾聽並守護你的夥伴，也邀請你保持真誠與信任。", reflection: "誰是你生命中無條件支持你的忠實夥伴？" },
+            { id: "l19", num: "19", name: "高塔", en: "TOWER", icon: "🏰", keywords: ["獨立界線", "機構制度", "退一步俯瞰"], coreMean: "高塔象徵獨立自主、心理界線、大型機構或長遠視野。它邀請你暫時退一步站上高處，抽離眼前的瑣碎情緒，冷靜俯瞰整件事的完整輪廓。", reflection: "當你站高一點俯瞰全貌時，這件事看起來有何不同？" },
+            { id: "l20", num: "20", name: "花園", en: "GARDEN", icon: "🌷", keywords: ["社交聚會", "公開場合", "人脈交流"], coreMean: "花園代表社交圈、公開活動、人脈交流與走入人群的互動。它鼓勵你推開門走進陽光下，在輕鬆自然的交流中擴展視野並遇見同頻的連結。", reflection: "最近你渴望什麼樣品質的社交與人際交流？" },
+            { id: "l21", num: "21", name: "山", en: "MOUNTAIN", icon: "⛰️", keywords: ["阻礙考驗", "暫時延遲", "需要耐心跨越"], coreMean: "山象徵眼前遇到較大的阻礙、距離感或進度延遲。它提醒你山不轉路轉，面對暫時的卡關不必硬撞，放慢腳步休息、尋找繞道或等待時機成熟也是一種智慧。", reflection: "面對眼前的這座山，你可以選擇繞路、休息還是慢慢攀登？" },
+            { id: "l22", num: "22", name: "十字路口", en: "CROSSROADS", icon: "🧭", keywords: ["面臨抉擇", "多元選項", "決定方向"], coreMean: "十字路口代表來到需要做出選擇的分岔點，眼前擁有多種可能性與發展路徑。沒有哪條路是絕對的對錯，傾聽內心最真實的直覺，選出讓你感到心安的方向即可。", reflection: "站在分岔路口前，哪一條路讓你感到心跳加速？" },
+            { id: "l23", num: "23", name: "老鼠", en: "MICE", icon: "🐭", keywords: ["點滴消耗", "焦慮擔憂", "細節流失"], coreMean: "老鼠提醒你留意那些正在悄悄啃蝕你精力、時間或平靜的小焦慮與瑣事。及早覺察這些能量漏斗並適時止損休息，別讓微小的擔憂偷走你今天的安穩。", reflection: "最近有什麼微小卻持續的瑣事正在消耗你的能量？" },
+            { id: "l24", num: "24", name: "愛心", en: "HEART", icon: "🤎", keywords: ["愛與熱情", "真摯情感", "心之所向"], coreMean: "愛心充滿愛、溫暖、深情與真摯的熱忱。它提醒你把注意力放回心之所向，無論是對人的情感還是對事物的熱愛，真誠傾注愛意的地方終會綻放光芒。", reflection: "此刻你內心最柔軟、最想傾注愛意的地方在哪裡？" },
+            { id: "l25", num: "25", name: "戒指", en: "RING", icon: "💍", keywords: ["承諾契約", "關係連結", "循環與責任"], coreMean: "戒指象徵重要的承諾、合作契約、關係的締結與彼此的連結。它既代表穩固的約定，也提醒你檢視目前是否處於某種重複循環中，並先對自己的幸福許下承諾。", reflection: "你願意為哪一段關係或目標許下真誠的承諾？" },
+            { id: "l26", num: "26", name: "書", en: "BOOK", icon: "📖", keywords: ["未知秘密", "學習探索", "尚未揭曉"], coreMean: "書象徵尚未公開的訊息、隱藏在表面之下的秘密，或是透過學習與閱讀發掘的新智慧。如同未鏡室「仍有可拾之頁」的意涵，故事還在書寫中，保持好奇靜待揭曉。", reflection: "有什麼隱藏在表面之下的訊息，正等待你靜心翻閱？" },
+            { id: "l27", num: "27", name: "信件", en: "LETTER", icon: "✉️", keywords: ["書面訊息", "通知文件", "文字溝通"], coreMean: "信件代表訊息、通知、合約文件或重要的文字溝通即將抵達。它提醒你留意近期的聯絡往來，也鼓勵你透過書寫或文字把心裡真實的想法清晰傳遞出去。", reflection: "如果能寫一封信給此刻的自己，你想寫下什麼？" },
+            { id: "l28", num: "28", name: "紳士", en: "GENTLEMAN", icon: "🎩", keywords: ["重要男性", "理性行動力", "陽性能量"], coreMean: "紳士代表問卜者本人或生命中一位重要的男性角色，也象徵理性思維、邏輯判斷與主動推進的陽性能量。提醒在面對局勢時展現清晰果斷的行動力。", reflection: "在這段關係或事件中，理性的行動力扮演了什麼角色？" },
+            { id: "l29", num: "29", name: "淑女", en: "LADY", icon: "🪞", keywords: ["重要女性", "直覺感受力", "陰性能量"], coreMean: "淑女代表問卜者本人或生命中一位重要的女性角色，也象徵細膩的直覺感受力、包容與自我覺察的陰性能量。提醒你信任內在細膩的感知，溫柔本身就是力量。", reflection: "傾聽你內在細膩的感受力，它正引導你走向哪裡？" },
+            { id: "l30", num: "30", name: "百合", en: "LILY", icon: "🤍", keywords: ["平靜祥和", "成熟智慧", "純潔安穩"], coreMean: "百合象徵內心的寧靜、歲月沉澱後的成熟智慧與不疾不徐的從容。在忙碌與紛擾之中，它邀請你為自己保留一份清澈與安穩，靜待時間帶來最溫柔的答案。", reflection: "在忙碌與紛擾之中，如何為自己保留一份平靜的從容？" },
+            { id: "l31", num: "31", name: "太陽", en: "SUN", icon: "☀️", keywords: ["光明成功", "溫暖活力", "清晰喜悅"], coreMean: "太陽是雷諾曼中最溫暖光明的牌卡之一，象徵迷霧散去、事情明朗化與充滿活力的喜悅。溫暖的陽光正照亮你的前路，盡情享受這份清晰與自信吧。", reflection: "盡情享受這道照亮生命的陽光吧，你值得這份溫暖。" },
+            { id: "l32", num: "32", name: "月亮", en: "MOON", icon: "🌙", keywords: ["情感直覺", "浪漫靈感", "內在渴望"], coreMean: "月亮代表深層的情感波動、浪漫想像、敏銳的直覺以及內心渴望被理解與認可的柔情。在靜謐的月光下，誠實擁抱自己內心最真實的情感渴望。", reflection: "月光映照出你心底最真實的渴望是什麼？" },
+            { id: "l33", num: "33", name: "鑰匙", en: "KEY", icon: "🗝️", keywords: ["關鍵解答", "開啟大門", "重要契機"], coreMean: "鑰匙象徵關鍵的解答、重要契機與開啟新大門的力量。它帶來明確的肯定：解開目前困惑的那把鑰匙其實一直都在你手中，勇敢轉動它就能看見新風景。", reflection: "解開目前困惑的那把鑰匙，其實一直都在你手裡。" },
+            { id: "l34", num: "34", name: "魚", en: "FISH", icon: "🐟", keywords: ["豐盛流動", "財務資源", "自由深潛"], coreMean: "魚象徵資源的豐盛、金錢流動、自由自主以及情感深處的滋養。它提醒你讓資源與情感像水一樣自然流動，不因恐懼而過度緊握，豐盛自會匯聚。", reflection: "讓資源與情感像水一樣自然流動，不要過度緊握。" },
+            { id: "l35", num: "35", name: "錨", en: "ANCHOR", icon: "⚓", keywords: ["穩定安心", "長期堅持", "靠岸停泊"], coreMean: "錨象徵穩定、安全感、長期的堅持與終於靠岸停泊的踏實感。它提醒你保持耐心與定力，你所建立的基礎非常穩固，足以成為安心依靠的港灣。", reflection: "什麼樣的人事物是你生命中最穩固的定海神針？" },
+            { id: "l36", num: "36", name: "十字架", en: "CROSS", icon: "✝️", keywords: ["靈魂課題", "重要考驗", "信念承擔"], coreMean: "十字架代表一段無法迴避的重要人生課題或內在信念的考驗。雖然當下需要承擔較多重量，但穿越這份考驗之後，你將迎來深刻的靈魂成長與真正的釋然。", reflection: "這份考驗背後，正教會你什麼樣的人生智慧？" }
+        ];
+
+        /* =========================================================================
+           主題色彩切換與牌背輔助函式
+           ========================================================================= */
+        function applyDeckThemeUI(type) {
+            const spreadLabel = document.getElementById('draw-spread-label');
+            const startBtn = document.getElementById('btn-start-shuffle');
+            const annualBtn = document.getElementById('btn-annual-entrance');
+            const deckPill = document.getElementById('selected-deck-pill');
+            const isTarot = type === 'tarot';
+
+            if (deckPill) {
+                deckPill.textContent = isTarot ? '目前探索：塔羅牌組' : '目前探索：雷諾曼牌組';
+                deckPill.className = isTarot
+                    ? 'px-3 py-1 rounded-full bg-rose text-cream text-xs font-sans font-medium tracking-wider'
+                    : 'px-3 py-1 rounded-full bg-sage text-cream text-xs font-sans font-medium tracking-wider';
+            }
+
+            if (spreadLabel) {
+                spreadLabel.textContent = isTarot ? '選擇塔羅牌陣' : '選擇雷諾曼牌陣';
+            }
+
+            if (startBtn) {
+                startBtn.className = isTarot
+                    ? 'w-full py-4 rounded-xl bg-rose hover:bg-rose-dark text-cream font-semibold text-sm sm:text-base tracking-[0.22em] shadow-md transition-all'
+                    : 'w-full py-4 rounded-xl bg-sage hover:bg-sage-dark text-cream font-semibold text-sm sm:text-base tracking-[0.22em] shadow-md transition-all';
+            }
+
+            if (annualBtn) {
+                annualBtn.classList.toggle('hidden', !isTarot);
+            }
+        }
+
+        function getCardBackClass(deckType) {
+            return deckType === 'tarot' ? 'card-back-tarot' : 'card-back-lenormand';
+        }
+
+        function getCardBackMarkHTML() {
+            return `
+                <svg viewBox="0 0 120 125" class="w-10 h-11" fill="none">
+                    <!-- 牌背純月窗圖騰（無文字） -->
+                    <path d="M60 18 C35 18 22 36 22 60 V106 M98 106 V60 C98 36 85 18 60 18" stroke="#F5F0E8" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M60 24 C39 24 28 40 28 60 V103 M92 103 V60 C92 40 81 24 60 24" stroke="#F5F0E8" stroke-width="1.2" stroke-opacity="0.75" stroke-linecap="round"/>
+                    <path d="M60 7 L62.2 14.8 L70 17 L62.2 19.2 L60 27 L57.8 19.2 L50 17 L57.8 14.8 Z" fill="#F5F0E8"/>
+                    <line x1="60" y1="27" x2="60" y2="36" stroke="#F5F0E8" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="22" cy="60" r="2" fill="#F5F0E8"/>
+                    <circle cx="98" cy="60" r="2" fill="#F5F0E8"/>
+                    <path d="M64 42 C51 42 42 51 42 63 C42 75 51 84 64 84 C69.5 84 74.5 82 78.2 78.8 C72.5 80.5 66 79.2 61.5 75.2 C54.2 68.8 53.5 57.5 59.8 50.2 C62.8 46.8 66.8 44.6 71.2 44 C69 42.7 66.6 42 64 42 Z" stroke="#F5F0E8" stroke-width="1.7" stroke-linejoin="round"/>
+                    <path d="M81 53 L82.4 56.6 L86 58 L82.4 59.4 L81 63 L79.6 59.4 L76 58 L79.6 56.6 Z" fill="#F5F0E8"/>
+                    <path d="M60 87 L61.8 91.2 L66 93 L61.8 94.8 L60 99 L58.2 94.8 L54 93 L58.2 91.2 Z" fill="#F5F0E8"/>
+                    <path d="M18 111 C35 103 49 105 60 113 C71 105 85 103 102 111" stroke="#F5F0E8" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M35 95 C46 93 54 98 60 108 C66 98 74 93 85 95 L89 102 C77 96 67 99 60 109 C53 99 43 96 31 102 Z" stroke="#F5F0E8" stroke-width="1.4" stroke-linejoin="round"/>
+                    <ellipse cx="60" cy="114.5" rx="3.5" ry="1.8" stroke="#F5F0E8" stroke-width="1.4"/>
+                </svg>
+            `;
+        }
+
+        function renderGuidedExplorer() {
+            const topicContainer = document.getElementById('guide-topic-buttons');
+            const purposeContainer = document.getElementById('guide-purpose-buttons');
+            const recTitle = document.getElementById('guide-rec-title');
+            const recBadge = document.getElementById('guide-rec-badge');
+            const recPurpose = document.getElementById('guide-rec-purpose');
+            const recReason = document.getElementById('guide-rec-reason');
+            const guideDeckBtnTarot = document.getElementById('guide-deck-btn-tarot');
+            const guideDeckBtnLenormand = document.getElementById('guide-deck-btn-lenormand');
+            const applyBtn = document.getElementById('btn-apply-guide-to-deck');
+
+            if (!topicContainer || !purposeContainer) return;
+
+            const isTarot = appState.drawDeckType === 'tarot';
+            const spreads = getSpreadsForDeck(appState.drawDeckType);
+
+            if (guideDeckBtnTarot && guideDeckBtnLenormand) {
+                guideDeckBtnTarot.className = isTarot
+                    ? 'px-4 py-2.5 rounded-xl text-xs font-sans font-semibold border transition-all bg-rose text-cream border-rose-dark shadow-sm'
+                    : 'px-4 py-2.5 rounded-xl text-xs font-sans font-semibold border transition-all bg-cream text-coffee border-oat hover:border-coffee';
+                guideDeckBtnLenormand.className = !isTarot
+                    ? 'px-4 py-2.5 rounded-xl text-xs font-sans font-semibold border transition-all bg-sage text-cream border-sage-dark shadow-sm'
+                    : 'px-4 py-2.5 rounded-xl text-xs font-sans font-semibold border transition-all bg-cream text-coffee border-oat hover:border-coffee';
+            }
+
+            if (applyBtn) {
+                applyBtn.textContent = isTarot
+                    ? '帶著這個方向前往「塔羅牌組」抽牌 →'
+                    : '帶著這個方向前往「雷諾曼牌組」抽牌 →';
+                applyBtn.className = isTarot
+                    ? 'w-full py-3.5 px-5 rounded-xl bg-rose hover:bg-rose-dark text-cream font-semibold text-xs sm:text-sm tracking-[0.18em] shadow-md transition-all'
+                    : 'w-full py-3.5 px-5 rounded-xl bg-sage hover:bg-sage-dark text-cream font-semibold text-xs sm:text-sm tracking-[0.18em] shadow-md transition-all';
+            }
+
+            topicContainer.innerHTML = EXPLORATION_TOPICS.map(topic => {
+                const active = !appState.isAnnualMode && appState.guidedTopic === topic;
+                const activeCls = isTarot
+                    ? 'bg-rose text-cream border-rose-dark shadow-sm'
+                    : 'bg-sage text-cream border-sage-dark shadow-sm';
+                return `
+                    <button type="button" onclick="selectGuidedTopic('${topic}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-sans font-medium border transition-all ${active ? activeCls : 'bg-cream-light text-coffee border-oat hover:border-coffee'}">
+                        ${topic}
+                    </button>
+                `;
+            }).join('');
+
+            const matchingDirs = getMatchingDirections(appState.drawDeckType, appState.guidedTopic);
+            purposeContainer.innerHTML = matchingDirs.map(dir => {
+                const active = !appState.isAnnualMode && appState.guidedPurposeId === dir.id;
+                const activeCls = isTarot
+                    ? 'bg-rose/20 border-rose text-coffee font-semibold'
+                    : 'bg-sage/20 border-sage text-coffee font-semibold';
+                return `
+                    <button type="button" onclick="selectGuidedPurpose('${dir.id}')"
+                        class="px-3.5 py-2.5 rounded-xl border text-left text-xs font-sans transition-all flex items-center justify-between gap-2 ${active ? activeCls : 'bg-cream-light border-oat/80 text-coffee hover:border-coffee'}">
+                        <span>${dir.label}</span>
+                        <span class="text-[10px] opacity-70 shrink-0">${dir.isCustom ? '✎' : '✦'}</span>
+                    </button>
+                `;
+            }).join('');
+
+            if (appState.isAnnualMode && isTarot) {
+                const annualSpread = spreads.find(s => s.id === 't_yearly') || spreads[0];
+                if (recTitle) recTitle.textContent = `推薦牌陣：${annualSpread.name}`;
+                if (recBadge) {
+                    recBadge.textContent = '年度流年專屬入口';
+                    recBadge.className = 'text-[11px] font-sans px-2.5 py-0.5 rounded-full bg-rose/25 text-coffee font-medium';
+                }
+                if (recPurpose) recPurpose.textContent = `牌陣用途：${annualSpread.purpose}`;
+                if (recReason) recReason.textContent = '推薦理由：透過 1 至 12 月逐月牌位與第 13 張年度核心總結，完整展開整年度的能量節奏與祝福提醒。';
+                return;
+            }
+
+            const activeDir = matchingDirs.find(d => d.id === appState.guidedPurposeId) || matchingDirs[0];
+            const recSpread = spreads.find(s => s.id === activeDir.spreadId) || spreads[0];
+
+            if (recTitle) recTitle.textContent = `推薦牌陣：${recSpread.name}`;
+            if (recBadge) {
+                recBadge.textContent = '依探索方向推薦';
+                recBadge.className = isTarot
+                    ? 'text-[11px] font-sans px-2.5 py-0.5 rounded-full bg-rose/25 text-coffee font-medium'
+                    : 'text-[11px] font-sans px-2.5 py-0.5 rounded-full bg-sage/25 text-coffee font-medium';
+            }
+            if (recPurpose) recPurpose.textContent = `牌陣用途：${recSpread.purpose}`;
+            if (recReason) recReason.textContent = `推薦理由：${activeDir.reason}`;
+        }
+
+        function openGuideModal() {
+            const modal = document.getElementById('guide-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeGuideModal() {
+            const modal = document.getElementById('guide-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function applyExampleQuestion(q) {
+            setQuickQuestion(q);
+            closeGuideModal();
+        }
+
+        const LENORMAND_SVG_SYMBOLS = {
+            l1: '<path d="M34 74 C36 62 44 54 54 52 L60 44 L66 48 L62 56 C68 60 70 68 68 76 M42 74 L40 86 M60 74 L62 86" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="40" r="3" fill="#A7AD9D"/>',
+            l2: '<path d="M50 62 C42 52 34 56 38 64 C32 68 38 76 48 68 M50 62 C58 52 66 56 62 64 C68 68 62 76 52 68 M50 62 C44 48 56 48 50 62 M50 68 V86" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+            l3: '<path d="M30 70 H70 L64 80 H36 Z M50 42 V70 M50 44 L66 64 H50 M48 48 L36 64 H48" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/><path d="M28 84 Q39 81 50 84 T72 84" stroke="#A7AD9D" stroke-width="1.3" stroke-linecap="round"/>',
+            l4: '<path d="M32 58 L50 42 L68 58 M37 54 V82 H63 V54 M46 82 V68 H54 V82" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+            l5: '<path d="M50 84 V64 M36 64 C32 54 40 44 50 44 C60 44 68 54 64 64 Z M42 84 H58" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="54" r="2" fill="#A7AD9D"/><circle cx="55" cy="56" r="2" fill="#A7AD9D"/>',
+            l6: '<path d="M34 70 H66 C71 70 73 63 68 60 C68 52 58 48 52 53 C46 47 35 51 35 59 C30 61 30 70 34 70 Z" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/>',
+            l7: '<path d="M40 78 C34 74 36 66 46 65 C56 64 60 56 52 52 C44 48 46 42 54 42 L58 44" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round"/><circle cx="55" cy="43" r="1.5" fill="#6E503A"/>',
+            l8: '<polygon points="44,40 56,40 62,56 54,84 46,84 38,56" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/><line x1="50" y1="48" x2="50" y2="74" stroke="#A7AD9D" stroke-width="1.3"/><line x1="43" y1="56" x2="57" y2="56" stroke="#A7AD9D" stroke-width="1.3"/>',
+            l9: '<path d="M42 66 L50 84 L58 66 M38 62 C34 54 42 48 46 54 C48 46 56 46 54 54 C60 48 66 56 60 62 Z" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/><circle cx="50" cy="55" r="3" fill="#A7AD9D"/>',
+            l10: '<path d="M46 84 L56 44 C44 42 34 48 32 58 C40 53 48 52 54 54" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+            l11: '<path d="M36 82 L58 46 C64 40 70 46 64 52 C58 58 50 56 46 64" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round"/>',
+            l12: '<path d="M34 62 C40 54 48 56 52 62 C58 54 66 56 68 62 M40 60 L36 66 M62 60 L66 66" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round"/><circle cx="44" cy="59" r="1.5" fill="#6E503A"/><circle cx="58" cy="59" r="1.5" fill="#6E503A"/>',
+            l13: '<circle cx="50" cy="48" r="6" stroke="#6E503A" stroke-width="1.4"/><path d="M38 78 C38 66 62 66 62 78 M44 62 L36 56 M56 62 L64 56" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round"/>',
+            l14: '<polygon points="36,48 44,58 56,58 64,48 60,72 50,82 40,72" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/><circle cx="50" cy="81" r="2" fill="#6E503A"/>',
+            l15: '<circle cx="38" cy="48" r="4" stroke="#6E503A" stroke-width="1.4"/><circle cx="62" cy="48" r="4" stroke="#6E503A" stroke-width="1.4"/><circle cx="50" cy="64" r="15" stroke="#6E503A" stroke-width="1.4"/><circle cx="50" cy="67" r="4" stroke="#A7AD9D" stroke-width="1.2"/>',
+            l16: '<path d="M50 38 L54 54 L70 58 L54 62 L50 78 L46 62 L30 58 L46 54 Z" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round" fill="#A7AD9D" fill-opacity="0.25"/>',
+            l17: '<path d="M36 66 C42 66 46 58 52 54 L62 46 L58 56 C62 62 56 70 46 70 Z M48 70 V84 M53 70 L57 82" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+            l18: '<path d="M38 56 L42 46 L48 52 H56 L62 46 L64 56 C66 66 60 76 50 76 C40 76 36 66 38 56 Z" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/><circle cx="50" cy="65" r="2.2" fill="#6E503A"/>',
+            l19: '<path d="M40 82 V46 H60 V82 M38 46 H62 M44 46 V40 M50 46 V40 M56 46 V40 M47 82 V70 H53 V82" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+            l20: '<circle cx="50" cy="58" r="5" fill="#A7AD9D"/><circle cx="50" cy="47" r="5" stroke="#6E503A" stroke-width="1.3"/><circle cx="50" cy="69" r="5" stroke="#6E503A" stroke-width="1.3"/><circle cx="39" cy="58" r="5" stroke="#6E503A" stroke-width="1.3"/><circle cx="61" cy="58" r="5" stroke="#6E503A" stroke-width="1.3"/><line x1="50" y1="74" x2="50" y2="85" stroke="#6E503A" stroke-width="1.4"/>',
+            l21: '<polygon points="28,78 46,46 60,78" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/><polygon points="48,78 60,54 72,78" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/>',
+            l22: '<path d="M50 84 V62 M50 62 L34 46 M50 62 L66 46 M34 53 V46 H41 M66 53 V46 H59" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+            l23: '<path d="M36 68 C36 56 54 54 60 64 C62 68 58 72 52 72 H36 Z M60 66 C66 66 68 72 64 76" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="55" r="3.5" stroke="#6E503A" stroke-width="1.3"/>',
+            l24: '<path d="M50 78 C34 66 30 52 40 46 C46 43 50 48 50 51 C50 48 54 43 60 46 C70 52 66 66 50 78 Z" stroke="#6E503A" stroke-width="1.5" fill="#A7AD9D" fill-opacity="0.3" stroke-linejoin="round"/>',
+            l25: '<circle cx="50" cy="66" r="14" stroke="#6E503A" stroke-width="1.5"/><polygon points="50,42 56,48 50,52 44,48" stroke="#6E503A" stroke-width="1.4" fill="#A7AD9D" fill-opacity="0.35"/>',
+            l26: '<path d="M32 48 C40 45 46 47 50 51 C54 47 60 45 68 48 V76 C60 73 54 75 50 79 C46 75 40 73 32 76 Z M50 51 V79" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/>',
+            l27: '<rect x="32" y="48" width="36" height="26" rx="2" stroke="#6E503A" stroke-width="1.4"/><polyline points="32,49 50,63 68,49" stroke="#6E503A" stroke-width="1.4" fill="none"/>',
+            l28: '<path d="M34 54 H66 M40 54 V44 H60 V54" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="66" r="7" stroke="#6E503A" stroke-width="1.4"/><path d="M38 82 C40 76 60 76 62 82" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round"/>',
+            l29: '<circle cx="50" cy="52" r="8" stroke="#6E503A" stroke-width="1.4"/><path d="M36 82 L43 64 H57 L64 82 Z" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/>',
+            l30: '<path d="M50 42 C44 50 44 60 50 66 C56 60 56 50 50 42 Z M50 66 C40 62 34 54 36 48 C42 50 47 56 50 66 Z M50 66 C60 62 66 54 64 48 C58 50 53 56 50 66 Z M50 66 V84" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/>',
+            l31: '<circle cx="50" cy="60" r="11" stroke="#6E503A" stroke-width="1.5" fill="#A7AD9D" fill-opacity="0.25"/><path d="M50 40 V45 M50 75 V80 M30 60 H35 M65 60 H70 M36 46 L40 50 M60 70 L64 74 M64 46 L60 50 M40 70 L36 74" stroke="#6E503A" stroke-width="1.4" stroke-linecap="round"/>',
+            l32: '<path d="M54 44 C43 44 36 52 36 62 C36 72 43 80 54 80 C48 76 45 70 45 62 C45 54 48 48 54 44 Z" stroke="#6E503A" stroke-width="1.5" fill="#A7AD9D" fill-opacity="0.3" stroke-linejoin="round"/>',
+            l33: '<circle cx="42" cy="52" r="8" stroke="#6E503A" stroke-width="1.5"/><path d="M48 58 L66 76 M60 70 L65 65 M64 74 L69 69" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round"/>',
+            l34: '<path d="M32 62 C40 50 54 50 64 62 C54 74 40 74 32 62 Z M64 62 L72 54 V70 Z" stroke="#6E503A" stroke-width="1.4" stroke-linejoin="round"/><circle cx="41" cy="60" r="1.5" fill="#6E503A"/>',
+            l35: '<circle cx="50" cy="44" r="3.5" stroke="#6E503A" stroke-width="1.4"/><line x1="50" y1="48" x2="50" y2="80" stroke="#6E503A" stroke-width="1.5"/><line x1="40" y1="56" x2="60" y2="56" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round"/><path d="M34 68 C36 80 64 80 66 68" stroke="#6E503A" stroke-width="1.5" stroke-linecap="round"/>',
+            l36: '<line x1="50" y1="38" x2="50" y2="84" stroke="#6E503A" stroke-width="1.8" stroke-linecap="round"/><line x1="36" y1="54" x2="64" y2="54" stroke="#6E503A" stroke-width="1.8" stroke-linecap="round"/>'
+        };
+
+        const LENORMAND_SCENE_EXTRA = {
+            l1: '<path d="M22 86 Q50 81 78 86" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="70" cy="36" r="3" stroke="#A7AD9D" stroke-width="1"/>',
+            l2: '<circle cx="34" cy="44" r="1.5" fill="#A7AD9D"/><circle cx="66" cy="46" r="1.5" fill="#A7AD9D"/><path d="M36 86 H64" stroke="#C9B7A3" stroke-width="1"/>',
+            l3: '<path d="M26 88 Q50 84 74 88" stroke="#A7AD9D" stroke-width="1"/><path d="M62 36 Q66 34 70 36" stroke="#6E503A" stroke-width="1"/>',
+            l4: '<path d="M24 82 H76" stroke="#A7AD9D" stroke-width="1.3"/><circle cx="66" cy="40" r="3.5" stroke="#C9B7A3" stroke-width="1"/>',
+            l5: '<path d="M24 84 Q50 80 76 84" stroke="#A7AD9D" stroke-width="1.3"/><circle cx="44" cy="49" r="1.5" fill="#6E503A"/><circle cx="56" cy="51" r="1.5" fill="#6E503A"/>',
+            l6: '<path d="M32 76 L30 82 M44 76 L42 82 M56 76 L54 82 M68 76 L66 82" stroke="#A7AD9D" stroke-width="1.2" stroke-linecap="round"/>',
+            l7: '<path d="M28 84 Q50 79 72 84" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="36" cy="44" r="1.5" fill="#A7AD9D"/>',
+            l8: '<path d="M28 86 H72" stroke="#C9B7A3" stroke-width="1.2"/><circle cx="34" cy="44" r="1.2" fill="#6E503A"/><circle cx="66" cy="44" r="1.2" fill="#6E503A"/>',
+            l9: '<path d="M44 74 C40 72 38 76 44 77 M56 74 C60 72 62 76 56 77" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="43" cy="52" r="2" fill="#B79A9C" fill-opacity="0.55"/><circle cx="57" cy="52" r="2" fill="#B79A9C" fill-opacity="0.55"/>',
+            l10: '<path d="M30 84 Q42 74 44 84 M58 84 Q66 74 70 84" stroke="#A7AD9D" stroke-width="1.2"/>',
+            l11: '<path d="M32 46 L46 60 M46 46 L32 60" stroke="#C9B7A3" stroke-width="1.1" stroke-linecap="round"/>',
+            l12: '<path d="M28 74 Q50 70 72 74" stroke="#A7AD9D" stroke-width="1.2"/><path d="M48 42 Q50 40 52 42" stroke="#6E503A" stroke-width="1"/>',
+            l13: '<path d="M26 80 H74" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="34" cy="44" r="2" fill="#A7AD9D" fill-opacity="0.5"/>',
+            l14: '<path d="M28 84 H72" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="45" cy="63" r="1.3" fill="#6E503A"/><circle cx="55" cy="63" r="1.3" fill="#6E503A"/>',
+            l15: '<path d="M26 84 Q50 80 74 84" stroke="#A7AD9D" stroke-width="1.3"/><circle cx="45" cy="61" r="1.4" fill="#6E503A"/><circle cx="55" cy="61" r="1.4" fill="#6E503A"/>',
+            l16: '<circle cx="34" cy="42" r="1.5" fill="#6E503A"/><circle cx="66" cy="42" r="1.5" fill="#6E503A"/><circle cx="34" cy="74" r="1.5" fill="#6E503A"/><circle cx="66" cy="74" r="1.5" fill="#6E503A"/>',
+            l17: '<path d="M26 84 H74" stroke="#A7AD9D" stroke-width="1.2"/><path d="M34 42 Q38 40 42 42" stroke="#C9B7A3" stroke-width="1"/>',
+            l18: '<path d="M28 80 H72" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="45" cy="59" r="1.4" fill="#6E503A"/><circle cx="55" cy="59" r="1.4" fill="#6E503A"/>',
+            l19: '<path d="M24 82 H76" stroke="#A7AD9D" stroke-width="1.4"/><path d="M30 42 Q33 40 36 42 M64 42 Q67 40 70 42" stroke="#6E503A" stroke-width="1"/>',
+            l20: '<path d="M26 85 H74" stroke="#A7AD9D" stroke-width="1.3"/><path d="M44 79 C40 76 38 79 44 81 M56 79 C60 76 62 79 56 81" stroke="#A7AD9D" stroke-width="1.2"/>',
+            l21: '<path d="M24 78 H76" stroke="#A7AD9D" stroke-width="1.4"/><path d="M42 54 L46 51 L50 54" stroke="#6E503A" stroke-width="1"/>',
+            l22: '<path d="M26 84 H74" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="50" cy="42" r="2" fill="#A7AD9D"/>',
+            l23: '<path d="M28 76 H72" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="43" cy="61" r="1.3" fill="#6E503A"/>',
+            l24: '<path d="M50 35 V39 M31 56 H35 M65 56 H69 M50 82 V86" stroke="#B79A9C" stroke-width="1.2" stroke-linecap="round"/>',
+            l25: '<path d="M34 44 L37 47 M66 44 L63 47 M50 35 V39" stroke="#A7AD9D" stroke-width="1.2" stroke-linecap="round"/>',
+            l26: '<path d="M36 56 H46 M36 62 H46 M54 56 H64 M54 62 H64" stroke="#A7AD9D" stroke-width="1.1" stroke-linecap="round"/>',
+            l27: '<circle cx="50" cy="63" r="3" fill="#B79A9C" fill-opacity="0.65"/><path d="M28 80 H72" stroke="#C9B7A3" stroke-width="1"/>',
+            l28: '<path d="M45 72 L50 77 L55 72" stroke="#A7AD9D" stroke-width="1.3" stroke-linejoin="round"/>',
+            l29: '<path d="M44 43 Q50 39 56 43" stroke="#A7AD9D" stroke-width="1.3" stroke-linecap="round"/>',
+            l30: '<path d="M30 84 H70" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="38" cy="44" r="1.4" fill="#A7AD9D"/><circle cx="62" cy="44" r="1.4" fill="#A7AD9D"/>',
+            l31: '<circle cx="50" cy="60" r="15" stroke="#C9B7A3" stroke-width="0.9" stroke-dasharray="2 2"/>',
+            l32: '<circle cx="64" cy="48" r="1.8" fill="#6E503A"/><circle cx="68" cy="58" r="1.3" fill="#A7AD9D"/><path d="M28 84 Q50 80 72 84" stroke="#A7AD9D" stroke-width="1.1"/>',
+            l33: '<path d="M32 82 H68" stroke="#A7AD9D" stroke-width="1.2"/><circle cx="42" cy="52" r="3.5" fill="#A7AD9D" fill-opacity="0.35"/>',
+            l34: '<path d="M28 78 Q42 74 56 78 T74 78" stroke="#A7AD9D" stroke-width="1.2" stroke-linecap="round"/>',
+            l35: '<path d="M26 83 Q50 79 74 83" stroke="#A7AD9D" stroke-width="1.3"/>',
+            l36: '<circle cx="50" cy="54" r="8" stroke="#A7AD9D" stroke-width="1.1"/>'
+        };
+
+        function generateFallbackLineArt(system, card) {
+            if (system === 'lenormand') {
+                const symbolPath = LENORMAND_SVG_SYMBOLS[card.id] || '<circle cx="50" cy="60" r="16" stroke="#6E503A" stroke-width="1.3"/>';
+                const extraScene = LENORMAND_SCENE_EXTRA[card.id] || '';
+                return `
+                    <svg viewBox="0 0 100 124" class="w-full h-full" fill="none">
+                        <defs>
+                            <linearGradient id="lenBg_${card.id}" x1="0" y1="0" x2="0" y2="124" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FCF9F5"/>
+                                <stop offset="65%" stop-color="#F5EFE6"/>
+                                <stop offset="100%" stop-color="#E7ECE2"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="4" y="4" width="92" height="116" rx="8" fill="url(#lenBg_${card.id})" stroke="#A7AD9D" stroke-width="1.2"/>
+                        <path d="M50 13 C28 13 16 27 16 46 V106 H84 V46 C84 27 72 13 50 13 Z" fill="#FCF9F5" fill-opacity="0.72" stroke="#888F7D" stroke-width="1.15"/>
+                        <path d="M50 17 C31 17 20 29 20 46 V102 H80 V46 C80 29 69 17 50 17 Z" stroke="#C9B7A3" stroke-width="0.75"/>
+                        <text x="50" y="30" text-anchor="middle" fill="#6E503A" font-family="Cormorant Garamond, serif" font-size="11.5" font-weight="700" letter-spacing="1.5">${card.num}</text>
+                        <line x1="36" y1="34" x2="64" y2="34" stroke="#C9B7A3" stroke-width="0.7"/>
+                        ${extraScene}
+                        ${symbolPath}
+                        <text x="50" y="97" text-anchor="middle" fill="#888F7D" font-family="Cormorant Garamond, serif" font-size="7.5" font-weight="600" letter-spacing="1.6">${card.en}</text>
+                    </svg>
+                `;
+            }
+            return `
+                <svg viewBox="0 0 100 120" class="w-full h-full" fill="none">
+                    <path d="M50 12 C28 12 16 26 16 45 V102 H84 V45 C84 26 72 12 50 12 Z" stroke="#B79A9C" stroke-width="1.3"/>
+                    <circle cx="50" cy="48" r="16" stroke="#6E503A" stroke-width="1.3"/>
+                    <circle cx="50" cy="48" r="4" fill="#B79A9C"/>
+                    <polygon points="50,70 66,94 34,94" stroke="#6E503A" stroke-width="1.2"/>
+                </svg>
+            `;
+        }
+
+        function renderCardArtworkHTML(system, card, isReversed, compact) {
+            const rotClass = isReversed ? 'reversed-art' : '';
+            if (system === 'tarot' && TAROT_WIKI_PATHS[card.id]) {
+                const imgUrl = RWS_WIKI_BASE + TAROT_WIKI_PATHS[card.id];
+                const frameSize = compact ? 'w-20 h-32 sm:w-22 sm:h-34' : 'w-24 h-36';
+                return `
+                    <div class="${frameSize} mx-auto rounded-md overflow-hidden border border-oat/80 bg-cream-deep flex items-center justify-center ${rotClass}">
+                        <img src="${imgUrl}" alt="${card.name}" loading="lazy"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div style="display:none;" class="w-full h-full items-center justify-center p-1">
+                            ${generateFallbackLineArt('tarot', card)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const frameSize = compact ? 'w-22 h-32 sm:w-24 sm:h-34' : 'w-24 h-36';
+            return `
+                <div class="${frameSize} mx-auto flex items-center justify-center">
+                    ${generateFallbackLineArt('lenormand', card)}
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           線上抽牌、探索引導、兩階段洗牌與翻牌完整邏輯
+           ========================================================================= */
+        function getMatchingDirections(deckType, topic) {
+            const list = EXPLORATION_DIRECTIONS[deckType] || [];
+            const filtered = list.filter(d => d.topic === topic);
+            return filtered.length > 0 ? filtered : list;
+        }
+
+        function syncDirectionsForDeckAndTopic(updateInput = true) {
+            const dirs = getMatchingDirections(appState.drawDeckType, appState.guidedTopic);
+            if (dirs.length === 0) return;
+
+            let chosen = dirs.find(d => d.id === appState.guidedPurposeId);
+            if (!chosen) {
+                chosen = dirs[0];
+                appState.guidedPurposeId = chosen.id;
+            }
+
+            if (!appState.isAnnualMode) {
+                appState.drawSpreadId = chosen.spreadId;
+                const input = document.getElementById('draw-question-input');
+                if (updateInput && input) {
+                    input.value = chosen.sampleQuestion || '';
+                    if (chosen.isCustom) {
+                        input.focus();
+                    }
+                }
+            }
+        }
+
+        function setDrawDeckType(type) {
+            appState.drawDeckType = type;
+            if (type === 'lenormand') {
+                appState.isAnnualMode = false;
+            }
+            applyDeckThemeUI(type);
+            syncBookingTemplateWithDeck();
+            syncDirectionsForDeckAndTopic(true);
+            renderGuidedExplorer();
+            renderDrawSpreadOptions();
+            updateChoiceOptionsVisibility();
+        }
+
+        function getActiveBookingDeckLabel(planTitle = '') {
+            if (planTitle.includes('雙牌卡')) {
+                return '塔羅＋雷諾曼雙牌卡';
+            }
+            if (planTitle.includes('十二個月流年') || planTitle.includes('塔羅')) {
+                return '塔羅牌組';
+            }
+            const refDeck = (appState.lastCompletedResult && appState.lastCompletedResult.deckType) || appState.drawDeckType;
+            return refDeck === 'lenormand' ? '雷諾曼牌組' : '塔羅牌組';
+        }
+
+        function syncBookingTemplateWithDeck() {
+            const box = document.getElementById('booking-template-box');
+            if (!box) return;
+            const deckLabel = getActiveBookingDeckLabel();
+            box.value = box.value.replace(
+                /• 希望使用的占卜方式（[^）]*）：/,
+                `• 希望使用的占卜方式（${deckLabel}）：`
+            );
+        }
+
+        function toggleGuidedPanel() {
+            appState.guidedExpanded = !appState.guidedExpanded;
+            renderGuidedExplorer();
+        }
+
+        function selectGuidedTopic(topic) {
+            appState.isAnnualMode = false;
+            appState.guidedTopic = topic;
+            appState.guidedPurposeId = '';
+            syncDirectionsForDeckAndTopic(true);
+            renderGuidedExplorer();
+            renderDrawSpreadOptions();
+            updateChoiceOptionsVisibility();
+        }
+
+        function selectGuidedPurpose(purposeId) {
+            appState.isAnnualMode = false;
+            appState.guidedPurposeId = purposeId;
+            syncDirectionsForDeckAndTopic(true);
+            renderGuidedExplorer();
+            renderDrawSpreadOptions();
+            updateChoiceOptionsVisibility();
+        }
+
+        function activateAnnualExploration() {
+            if (appState.drawDeckType !== 'tarot') return;
+            appState.isAnnualMode = true;
+            appState.drawSpreadId = 't_yearly';
+            const input = document.getElementById('draw-question-input');
+            if (input && (!input.value.trim() || input.value === '我目前的狀態如何？')) {
+                input.value = '我未來一年的整體流年運勢與核心課題是什麼？';
+            }
+            renderGuidedExplorer();
+            renderDrawSpreadOptions();
+            updateChoiceOptionsVisibility();
+        }
+
+        function setQuickQuestion(text) {
+            const input = document.getElementById('draw-question-input');
+            if (input) {
+                input.value = text;
+                input.focus();
+            }
+        }
+
+        function chooseUnsureQuestion() {
+            const input = document.getElementById('draw-question-input');
+            if (input) {
+                input.value = '我還不確定想問什麼，請給我此刻最貼近的微光提醒';
+            }
+        }
+
+        function clearQuestionInput() {
+            const input = document.getElementById('draw-question-input');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function updateChoiceOptionsVisibility() {
+            const box = document.getElementById('choice-options-box');
+            if (!box) return;
+            const show = appState.drawDeckType === 'tarot' && appState.drawSpreadId === 't_choice';
+            box.classList.toggle('hidden', !show);
+            box.classList.toggle('grid', show);
+        }
+
+        function syncQuestionLockForSpread() {
+            const input = document.getElementById('draw-question-input');
+            const hint = document.getElementById('yearly-question-lock-hint');
+            if (!input) return;
+
+            const isYearly = appState.drawDeckType === 'tarot' && appState.drawSpreadId === 't_yearly';
+            if (isYearly) {
+                input.value = '我未來一年的整體流年運勢與核心課題是什麼？';
+                input.readOnly = true;
+                input.style.opacity = '0.8';
+                input.style.cursor = 'not-allowed';
+                if (hint) hint.classList.remove('hidden');
+            } else {
+                input.readOnly = false;
+                input.style.opacity = '1';
+                input.style.cursor = 'text';
+                if (hint) hint.classList.add('hidden');
+            }
+        }
+
+        function renderDrawSpreadOptions() {
+            const container = document.getElementById('draw-spread-options');
+            if (!container) return;
+            const spreads = getSpreadsForDeck(appState.drawDeckType);
+            const isTarot = appState.drawDeckType === 'tarot';
+
+            container.innerHTML = spreads.map(sp => {
+                const active = appState.drawSpreadId === sp.id;
+                const activeCls = isTarot
+                    ? 'bg-rose/15 border-rose border-2 shadow-sm'
+                    : 'bg-sage/15 border-sage border-2 shadow-sm';
+                return `
+                    <button type="button" onclick="selectDrawSpread('${sp.id}')"
+                        class="p-4 rounded-2xl border text-left transition-all ${active ? activeCls : 'bg-cream border-oat hover:border-coffee'}">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-sm font-bold text-coffee">${sp.name}</span>
+                            ${active ? `<span class="text-[11px] font-sans px-2 py-0.5 rounded-full ${isTarot ? 'bg-rose text-cream' : 'bg-sage text-cream'}">已選取</span>` : ''}
+                        </div>
+                        <p class="text-xs font-sans text-coffee-light leading-relaxed">${sp.desc}</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectDrawSpread(id) {
+            appState.drawSpreadId = id;
+            appState.isAnnualMode = (id === 't_yearly');
+            syncQuestionLockForSpread();
+            renderGuidedExplorer();
+            renderDrawSpreadOptions();
+            updateChoiceOptionsVisibility();
+        }
+
+        function clearShuffleTimers() {
+            if (Array.isArray(appState.shuffleTimers)) {
+                appState.shuffleTimers.forEach(t => clearTimeout(t));
+            }
+            appState.shuffleTimers = [];
+        }
+
+        function beginShuffleStage() {
+            clearShuffleTimers();
+            const qInput = document.getElementById('draw-question-input');
+            const rawQ = qInput ? qInput.value.trim() : '';
+            const optAInput = document.getElementById('choice-option-a');
+            const optBInput = document.getElementById('choice-option-b');
+            appState.optionA = optAInput ? optAInput.value.trim() : '';
+            appState.optionB = optBInput ? optBInput.value.trim() : '';
+
+            const spreads = getSpreadsForDeck(appState.drawDeckType);
+            const spread = spreads.find(s => s.id === appState.drawSpreadId) || spreads[0];
+            appState.question = rawQ || '今日心靈微光指引';
+            appState.drawnCards = [];
+            appState.isShuffling = true;
+
+            document.getElementById('draw-deck-select-box').classList.add('hidden');
+            document.getElementById('draw-setup-box').classList.add('hidden');
+            document.getElementById('draw-flip-box').classList.add('hidden');
+            document.getElementById('draw-result-box').classList.add('hidden');
+            document.getElementById('draw-interactive-box').classList.remove('hidden');
+
+            const deckName = appState.drawDeckType === 'tarot' ? '塔羅牌組' : '雷諾曼牌組';
+            let metaText = `${deckName} ｜ ${spread.name} ｜ 所問：${appState.question}`;
+            if (spread.id === 't_choice' && (appState.optionA || appState.optionB)) {
+                metaText += `（選項 A：${appState.optionA || '未填寫'} ／ 選項 B：${appState.optionB || '未填寫'}）`;
+            }
+            document.getElementById('active-draw-meta').textContent = metaText;
+            const isTarot = appState.drawDeckType === 'tarot';
+            document.getElementById('active-draw-status').textContent = isTarot
+                ? '第一次洗牌：全副靜心洗牌中，請在心中默念你的問題...'
+                : '靜心洗牌中：請在心中默念你的問題...';
+
+            renderChosenSlotsRow();
+
+            const stage = document.getElementById('shuffle-deck-stage');
+            const visualCount = 21;
+            const backCls = getCardBackClass(appState.drawDeckType);
+            stage.innerHTML = '';
+
+            const cards = [];
+            for (let i = 0; i < visualCount; i++) {
+                const cardEl = document.createElement('div');
+                cardEl.className = `shuffle-card absolute w-20 h-32 sm:w-24 sm:h-36 rounded-xl ${backCls} shadow-md flex items-center justify-center cursor-pointer`;
+                cardEl.style.transition = 'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease';
+                cardEl.style.willChange = 'transform';
+                cardEl.style.zIndex = i + 1;
+                cardEl.innerHTML = `
+                    <div class="w-[84%] h-[88%] rounded-lg border border-cream/55 flex items-center justify-center">
+                        ${getCardBackMarkHTML()}
+                    </div>
+                `;
+                const rx = (i % 2 === 0 ? 1 : -1) * (25 + Math.random() * 65);
+                const ry = (Math.random() - 0.5) * 26;
+                const rRot = (Math.random() - 0.5) * 32;
+                cardEl.style.transform = `translate3d(${rx}px, ${ry}px, 0) rotate(${rRot}deg)`;
+                stage.appendChild(cardEl);
+                cards.push(cardEl);
+            }
+
+            const triggerSwirl = () => {
+                cards.forEach((el, idx) => {
+                    const rx = (idx % 2 === 0 ? -1 : 1) * (22 + Math.random() * 58);
+                    const ry = (Math.random() - 0.5) * 24;
+                    const rRot = (Math.random() - 0.5) * 30;
+                    el.style.transform = `translate3d(${rx}px, ${ry}px, 0) rotate(${rRot}deg)`;
+                });
+            };
+
+            const openFanSpread = () => {
+                appState.isShuffling = false;
+                document.getElementById('active-draw-status').textContent = `請憑直覺依序點選 ${spread.count} 張牌（已選 0 / ${spread.count}）`;
+
+                const isMobile = window.innerWidth < 640;
+                const arcAngle = isMobile ? 60 : 82;
+                const radius = isMobile ? 148 : 255;
+
+                cards.forEach((el, idx) => {
+                    const frac = idx / (visualCount - 1) - 0.5;
+                    const angle = frac * arcAngle;
+                    const rad = (angle * Math.PI) / 180;
+                    const x = Math.sin(rad) * radius;
+                    const y = (1 - Math.cos(rad)) * (isMobile ? 75 : 100);
+                    el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)`;
+                    el.addEventListener('click', () => handleSelectFromFan(el));
+                });
+            };
+
+            if (isTarot) {
+                // 塔羅：前 3 秒全副交錯洗牌（於 1.0s、2.0s 持續交錯律動）
+                appState.shuffleTimers.push(
+                    setTimeout(triggerSwirl, 1000),
+                    setTimeout(triggerSwirl, 2000)
+                );
+
+                // 後 3 秒（3.0s ~ 6.0s）：分三疊切牌並合攏
+                const secondShuffleTimer = setTimeout(() => {
+                    document.getElementById('active-draw-status').textContent = '第二次洗牌：分成三疊切牌並重新合攏...';
+                    const isMobile = window.innerWidth < 640;
+                    const offsetStep = isMobile ? 88 : 145;
+
+                    cards.forEach((el, idx) => {
+                        const pile = idx % 3;
+                        const offsetX = (pile - 1) * offsetStep;
+                        const stackShift = (idx % 7) * 1.2;
+                        el.style.transform = `translate3d(${offsetX + stackShift}px, ${-stackShift}px, 0) rotate(${(pile - 1) * 3}deg)`;
+                    });
+
+                    // 4.5s 時三疊流暢合攏為一疊
+                    const mergeTimer = setTimeout(() => {
+                        cards.forEach((el, idx) => {
+                            const micro = (idx - visualCount / 2) * 0.6;
+                            el.style.transform = `translate3d(${micro}px, ${-Math.abs(micro) * 0.5}px, 0) rotate(0deg)`;
+                        });
+                    }, 1500);
+                    appState.shuffleTimers.push(mergeTimer);
+                }, 3000);
+
+                // 第 6 秒展開扇形
+                const fanOpenTimer = setTimeout(openFanSpread, 6000);
+                appState.shuffleTimers.push(secondShuffleTimer, fanOpenTimer);
+            } else {
+                // 雷諾曼：5 秒全副交錯洗牌（不切三疊），第 5 秒直接展開扇形
+                appState.shuffleTimers.push(
+                    setTimeout(triggerSwirl, 1000),
+                    setTimeout(triggerSwirl, 2000),
+                    setTimeout(triggerSwirl, 3000),
+                    setTimeout(() => {
+                        cards.forEach((el, idx) => {
+                            const micro = (idx - visualCount / 2) * 0.6;
+                            el.style.transform = `translate3d(${micro}px, ${-Math.abs(micro) * 0.5}px, 0) rotate(0deg)`;
+                        });
+                    }, 4100),
+                    setTimeout(openFanSpread, 5000)
+                );
+            }
+        }
+
+        function getResolvedSlotLabel(spread, index) {
+            let label = spread.slots[index] || `第 ${index + 1} 張牌`;
+            if (spread.id === 't_choice') {
+                if (appState.optionA) {
+                    label = label.replace('選項 A', `選項 A（${appState.optionA}）`);
+                }
+                if (appState.optionB) {
+                    label = label.replace('選項 B', `選項 B（${appState.optionB}）`);
+                }
+            }
+            return label;
+        }
+
+        function renderChosenSlotsRow() {
+            const spreads = getSpreadsForDeck(appState.drawDeckType);
+            const spread = spreads.find(s => s.id === appState.drawSpreadId) || spreads[0];
+            const row = document.getElementById('chosen-slots-row');
+            if (!row) return;
+
+            const isTarot = appState.drawDeckType === 'tarot';
+            const filledCls = isTarot
+                ? 'bg-rose text-cream border-rose-dark'
+                : 'bg-sage text-cream border-sage-dark';
+
+            let html = '';
+            for (let i = 0; i < spread.count; i++) {
+                const filled = i < appState.drawnCards.length;
+                const shortLabel = getResolvedSlotLabel(spread, i).split('｜')[0];
+                html += `
+                    <div class="flex flex-col items-center gap-1 w-20 sm:w-24">
+                        <div class="w-10 h-14 rounded-lg border ${filled ? filledCls : 'bg-cream-light border-dashed border-oat text-coffee-light'} flex items-center justify-center text-xs transition-all">
+                            ${filled ? '✦' : i + 1}
+                        </div>
+                        <span class="text-[10px] font-sans text-coffee-light truncate w-full text-center" title="${shortLabel}">${shortLabel}</span>
+                    </div>
+                `;
+            }
+            row.innerHTML = html;
+        }
+
+        function handleSelectFromFan(cardEl) {
+            if (appState.isShuffling) return;
+            const spreads = getSpreadsForDeck(appState.drawDeckType);
+            const spread = spreads.find(s => s.id === appState.drawSpreadId) || spreads[0];
+            if (appState.drawnCards.length >= spread.count) return;
+            if (cardEl.dataset.picked === '1') return;
+
+            cardEl.dataset.picked = '1';
+            cardEl.style.opacity = '0';
+            cardEl.style.pointerEvents = 'none';
+
+            const sourcePool = appState.drawDeckType === 'tarot' ? TAROT_CARDS : LENORMAND_CARDS;
+            const remainingPool = sourcePool.filter(c => !appState.drawnCards.some(d => d.card.id === c.id));
+            const pickedCard = remainingPool[Math.floor(Math.random() * remainingPool.length)];
+            const isReversed = appState.drawDeckType === 'tarot' ? Math.random() < 0.4 : false;
+            const slotLabel = getResolvedSlotLabel(spread, appState.drawnCards.length);
+
+            appState.drawnCards.push({
+                card: pickedCard,
+                isReversed,
+                slotLabel,
+                flipped: false
+            });
+
+            renderChosenSlotsRow();
+
+            const countNow = appState.drawnCards.length;
+            if (countNow < spread.count) {
+                document.getElementById('active-draw-status').textContent = `請憑直覺依序點選 ${spread.count} 張牌（已選 ${countNow} / ${spread.count}）`;
+            } else {
+                document.getElementById('active-draw-status').textContent = '抽牌完成，正在為你展開牌面...';
+                setTimeout(() => {
+                    enterFlipStage();
+                }, 550);
+            }
+        }
+
+        function enterFlipStage() {
+            document.getElementById('draw-interactive-box').classList.add('hidden');
+            document.getElementById('draw-flip-box').classList.remove('hidden');
+            document.getElementById('flip-stage-question').textContent = `所問：${appState.question}`;
+            document.getElementById('btn-flip-all').classList.remove('hidden');
+
+            const grid = document.getElementById('flip-cards-grid');
+            const total = appState.drawnCards.length;
+            const isTarot = appState.drawDeckType === 'tarot';
+            const backCls = getCardBackClass(appState.drawDeckType);
+
+            if (total === 1) {
+                grid.className = 'grid grid-cols-1 justify-items-center max-w-xs mx-auto';
+            } else if (total <= 4) {
+                grid.className = 'grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-5 justify-items-center';
+            } else {
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5 justify-items-center';
+            }
+
+            grid.innerHTML = appState.drawnCards.map((item, idx) => {
+                const shortSlot = item.slotLabel.split('｜')[0];
+                return `
+                    <div class="flex flex-col items-center space-y-2 w-full">
+                        <span class="text-[11px] font-sans px-2.5 py-0.5 rounded-full bg-cream-light border border-oat text-coffee font-medium text-center">
+                            ${shortSlot}
+                        </span>
+                        <div onclick="flipSingleCard(${idx})" class="perspective-1000 w-36 h-56 sm:w-40 sm:h-60 cursor-pointer group">
+                            <div id="flip-inner-${idx}" class="card-inner shadow-md rounded-xl">
+                                <!-- 牌背 -->
+                                <div class="card-face ${backCls} p-2.5 flex items-center justify-center">
+                                    <div class="w-full h-full rounded-lg border border-cream/50 flex flex-col items-center justify-center gap-2">
+                                        ${getCardBackMarkHTML()}
+                                        <span class="text-[10px] font-sans tracking-widest text-cream/95">點擊翻開</span>
+                                    </div>
+                                </div>
+                                <!-- 牌面 -->
+                                <div class="card-face card-front p-2 flex flex-col justify-between">
+                                    <div class="w-full h-full rounded-lg border border-oat/70 bg-cream/50 p-1.5 flex flex-col items-center justify-between">
+                                        <div class="w-full flex items-center justify-between text-[10px] px-1">
+                                            <span class="font-display font-bold text-coffee">${item.card.num}</span>
+                                            ${isTarot ? `<span class="px-1.5 py-0.2 rounded bg-rose/25 text-coffee font-sans">${item.isReversed ? '逆位' : '正位'}</span>` : `<span class="text-sage-dark font-display font-semibold">LENORMAND</span>`}
+                                        </div>
+                                        ${renderCardArtworkHTML(appState.drawDeckType, item.card, item.isReversed, true)}
+                                        <div class="text-center w-full border-t border-oat/60 pt-1">
+                                            <p class="text-xs sm:text-sm font-bold text-coffee truncate">${item.card.name}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function flipSingleCard(idx) {
+            const item = appState.drawnCards[idx];
+            if (!item || item.flipped) return;
+
+            item.flipped = true;
+            const inner = document.getElementById(`flip-inner-${idx}`);
+            if (inner) inner.classList.add('card-flipped');
+
+            checkAllCardsFlipped();
+        }
+
+        function flipAllDrawnCards() {
+            appState.drawnCards.forEach((item, idx) => {
+                if (!item.flipped) {
+                    setTimeout(() => flipSingleCard(idx), idx * 140);
+                }
+            });
+        }
+
+        function checkAllCardsFlipped() {
+            const allDone = appState.drawnCards.every(c => c.flipped);
+            if (allDone) {
+                document.getElementById('btn-flip-all').classList.add('hidden');
+
+                const spreads = getSpreadsForDeck(appState.drawDeckType);
+                const spread = spreads.find(s => s.id === appState.drawSpreadId) || spreads[0];
+                const record = {
+                    id: Date.now(),
+                    timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+                    deckType: appState.drawDeckType,
+                    spreadName: spread.name,
+                    question: appState.question,
+                    optionA: appState.optionA,
+                    optionB: appState.optionB,
+                    cards: appState.drawnCards.map(d => ({
+                        card: d.card,
+                        isReversed: d.isReversed,
+                        slotLabel: d.slotLabel
+                    }))
+                };
+                appState.lastCompletedResult = record;
+                saveRecordToLocalStorage(record);
+
+                setTimeout(() => {
+                    renderResultInsideDrawView(record);
+                }, 400);
+            }
+        }
+
+        function renderResultInsideDrawView(res) {
+            const resBox = document.getElementById('draw-result-box');
+            resBox.classList.remove('hidden');
+
+            const isTarot = res.deckType === 'tarot';
+            const badge = document.getElementById('res-deck-badge');
+            badge.textContent = isTarot ? '塔羅牌組' : '雷諾曼牌組';
+            badge.className = isTarot
+                ? 'px-2.5 py-0.5 rounded-full bg-rose/25 text-coffee font-medium'
+                : 'px-2.5 py-0.5 rounded-full bg-sage/25 text-coffee font-medium';
+
+            document.getElementById('res-spread-name').textContent = res.spreadName;
+            document.getElementById('res-timestamp').textContent = res.timestamp;
+
+            let qTitle = `所問：${res.question}`;
+            if (res.optionA || res.optionB) {
+                qTitle += `（A：${res.optionA || '未填'} ／ B：${res.optionB || '未填'}）`;
+            }
+            document.getElementById('res-question-title').textContent = qTitle;
+
+            const listEl = document.getElementById('res-cards-list');
+            listEl.innerHTML = res.cards.map(item => {
+                const { card, isReversed, slotLabel } = item;
+                const parts = slotLabel.split('｜');
+                const slotHeading = parts[0];
+
+                return `
+                    <div class="rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row gap-6 items-center sm:items-start shadow-sm" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                        <div class="w-32 h-48 shrink-0 rounded-xl p-2 flex flex-col justify-between shadow-inner" style="background-color: #F5F0E8; color: #76563F; border: 1px solid #76563F;">
+                            <div class="flex items-center justify-between text-[10px] px-1">
+                                <span class="font-display font-bold" style="color: #76563F;">${card.num}</span>
+                                ${isTarot ? `<span class="px-1.5 py-0.2 rounded bg-rose/25 text-coffee font-sans">${isReversed ? '逆位' : '正位'}</span>` : ''}
+                            </div>
+                            ${renderCardArtworkHTML(res.deckType, card, isReversed, false)}
+                            <div class="text-center pt-1" style="border-top: 1px solid #76563F;">
+                                <p class="text-xs font-bold truncate" style="color: #76563F;">${card.name}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow space-y-3.5 text-center sm:text-left">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                <span class="text-xs font-sans px-3 py-1 rounded-full ${isTarot ? 'bg-rose text-cream' : 'bg-sage text-cream'} font-medium">
+                                    ${slotHeading}
+                                </span>
+                                <h4 class="text-lg sm:text-xl font-bold" style="color: #76563F;">
+                                    ${card.num}. ${card.name} ${isTarot ? `（${isReversed ? '逆位' : '正位'}）` : ''}
+                                </h4>
+                            </div>
+
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2 text-xs font-sans" style="color: #76563F;">
+                                ${card.keywords.map(k => `<span># ${k}</span>`).join('')}
+                            </div>
+
+                            <div class="space-y-1 text-left">
+                                <span class="font-serif font-bold text-xs sm:text-sm block" style="color: #76563F;">✦ 核心牌義</span>
+                                <p class="text-xs sm:text-sm font-sans leading-relaxed" style="color: #76563F;">
+                                    ${card.coreMean}
+                                </p>
+                            </div>
+
+                            <div class="pt-0.5 text-xs sm:text-sm font-sans text-left space-y-1" style="color: #76563F;">
+                                <span class="font-serif font-bold block" style="color: #76563F;">✦ 鏡面自我提問</span>
+                                <p class="leading-relaxed">${card.reflection}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetDrawFlow() {
+            clearShuffleTimers();
+            appState.isShuffling = false;
+            appState.drawnCards = [];
+            document.getElementById('draw-interactive-box').classList.add('hidden');
+            document.getElementById('draw-flip-box').classList.add('hidden');
+            document.getElementById('draw-result-box').classList.add('hidden');
+            document.getElementById('draw-setup-box').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyDrawResultText() {
+            const res = appState.lastCompletedResult;
+            if (!res) return;
+
+            const isTarot = res.deckType === 'tarot';
+            const lines = [
+                `✧ 未鏡室 WEI JING SHI｜線上抽牌紀錄`,
+                `「人生未竟，視角未盡，仍有可拾之頁。」`,
+                `------------------------`,
+                `牌陣：${res.spreadName}`,
+                `所問：${res.question}`
+            ];
+            if (res.optionA || res.optionB) {
+                lines.push(`選項 A：${res.optionA || '未填寫'} ／ 選項 B：${res.optionB || '未填寫'}`);
+            }
+            lines.push(``);
+
+            res.cards.forEach(item => {
+                const status = isTarot ? `（${item.isReversed ? '逆位' : '正位'}）` : '';
+                lines.push(`【${item.slotLabel}】${item.card.name}${status}`);
+                lines.push(`關鍵意象：${item.card.keywords.join('、')}`);
+                lines.push(``);
+            });
+
+            lines.push(`IG：@weijingroom.tarot`);
+            copyToClipboard(lines.join('\n').trim(), '已複製抽牌紀錄（含 @weijingroom.tarot 標籤）');
+        }
+
+        /* =========================================================================
+           無縫銜接：前往真人一對一占卜並帶入抽牌記錄或整理問題請求
+           ========================================================================= */
+        function goToDirectConsultForQuestion() {
+            const deckLabel = getActiveBookingDeckLabel();
+            navigateTo('reading');
+            const box = document.getElementById('booking-template-box');
+            if (box) {
+                box.value = `你好未鏡室，我目前還不確定該怎麼整理問題，想預約真人占卜並請你協助釐清方向：\n• 希望了解的方案：一般題數制・文字占卜（NT$ 200 起）／ 時間制・線上通話（NT$ 500 起）\n• 稱呼／暱稱：\n• 希望使用的占卜方式（${deckLabel}）：\n• 目前困擾的簡短背景：\n• 希望預約的時段（平日晚上／假日）：`;
+            }
+            setTimeout(() => {
+                const sec = document.getElementById('booking-generator-section');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 250);
+        }
+
+        function goToBookingWithCurrentDraw() {
+            navigateTo('reading');
+            attachLatestDrawToBooking(false);
+            setTimeout(() => {
+                const sec = document.getElementById('booking-generator-section');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 250);
+        }
+
+        function selectBookingPlan(planTitle) {
+            const box = document.getElementById('booking-template-box');
+            const currentVal = box.value;
+            const deckLabel = getActiveBookingDeckLabel(planTitle);
+            const extraPart = currentVal.includes('--- 附上剛才線上抽牌紀錄 ---')
+                ? '\n\n' + currentVal.split('\n\n--- 附上剛才線上抽牌紀錄 ---')[1]
+                : '';
+
+            box.value = `你好未鏡室，我想預約一對一真人占卜：\n• 預約方案：${planTitle}\n• 稱呼／暱稱：\n• 希望使用的占卜方式（${deckLabel}）：\n• 想詢問的問題與背景簡述：\n• 希望預約的時段（若選擇線上通話請填寫）：${extraPart}`;
+            copyBookingTemplate();
+            const sec = document.getElementById('booking-generator-section');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function attachLatestDrawToBooking(showAlert = true) {
+            const res = appState.lastCompletedResult;
+            if (!res) return;
+
+            const box = document.getElementById('booking-template-box');
+            const isTarot = res.deckType === 'tarot';
+            const deckLabel = isTarot ? '塔羅牌組' : '雷諾曼牌組';
+            const cardSummary = res.cards.map(c =>
+                `${c.slotLabel.split('｜')[0]}：${c.card.name}${isTarot ? (c.isReversed ? '(逆)' : '(正)') : ''}`
+            ).join('、');
+
+            const optionLine = (res.optionA || res.optionB)
+                ? `\n• 二擇一選項：A「${res.optionA || '未填'}」 ／ B「${res.optionB || '未填'}」`
+                : '';
+
+            let baseText = box.value.split('\n\n--- 附上剛才線上抽牌紀錄 ---')[0];
+            if (!baseText.includes('雙牌卡')) {
+                baseText = baseText.replace(
+                    /• 希望使用的占卜方式（[^）]*）：/,
+                    `• 希望使用的占卜方式（${deckLabel}）：`
+                );
+            }
+            box.value = `${baseText}\n\n--- 附上剛才線上抽牌紀錄 ---\n• 占卜方式：${deckLabel}\n• 牌陣方式：${res.spreadName}\n• 線上所問：${res.question}${optionLine}\n• 抽出牌面：${cardSummary}`;
+
+            if (showAlert) {
+                showToast('已將剛才的線上抽牌紀錄帶入預約單');
+            }
+        }
+
+        function copyBookingTemplate() {
+            const text = document.getElementById('booking-template-box').value;
+            copyToClipboard(text, '已複製預約格式，可直接貼上私訊 @weijingroom.tarot');
+        }
+
+        /* =========================================================================
+           歷史紀錄 (LocalStorage) 與通用工具
+           ========================================================================= */
+        function saveRecordToLocalStorage(record) {
+            try {
+                let list = JSON.parse(localStorage.getItem('weijingroom_vi_history') || '[]');
+                list.unshift(record);
+                if (list.length > 20) list = list.slice(0, 20);
+                localStorage.setItem('weijingroom_vi_history', JSON.stringify(list));
+            } catch (e) {}
+        }
+
+        function loadLatestResultFromStorage() {
+            try {
+                const list = JSON.parse(localStorage.getItem('weijingroom_vi_history') || '[]');
+                if (list.length > 0) {
+                    appState.lastCompletedResult = list[0];
+                }
+            } catch (e) {}
+        }
+
+        function openHistoryModal() {
+            const container = document.getElementById('history-modal-list');
+            let list = [];
+            try {
+                list = JSON.parse(localStorage.getItem('weijingroom_vi_history') || '[]');
+            } catch (e) {}
+
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-center py-8 text-xs sm:text-sm font-sans text-coffee-light">目前尚無抽牌紀錄，快去「線上抽牌」體驗看看吧。</p>`;
+            } else {
+                container.innerHTML = list.map((rec, idx) => `
+                    <div class="bg-cream rounded-2xl p-4 border border-oat space-y-2">
+                        <div class="flex items-center justify-between text-[11px] font-sans text-coffee-light">
+                            <span class="font-medium text-coffee">${rec.spreadName}</span>
+                            <span>${rec.timestamp}</span>
+                        </div>
+                        <p class="text-sm font-bold text-coffee">問：${rec.question}</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${rec.cards.map(c => `
+                                <span class="text-[11px] font-sans px-2 py-0.5 rounded bg-cream-light border border-oat text-coffee">
+                                    ${c.slotLabel.split('｜')[0]}：${c.card.name}${rec.deckType === 'tarot' ? (c.isReversed ? '(逆)' : '(正)') : ''}
+                                </span>
+                            `).join('')}
+                        </div>
+                        <div class="pt-1 text-right">
+                            <button type="button" onclick="loadHistoryRecordToView(${idx})" class="text-xs font-sans text-coffee underline underline-offset-4 hover:text-coffee-dark">
+                                重新檢視此筆抽牌 →
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const modal = document.getElementById('history-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function loadHistoryRecordToView(idx) {
+            try {
+                const list = JSON.parse(localStorage.getItem('weijingroom_vi_history') || '[]');
+                if (list[idx]) {
+                    const rec = list[idx];
+                    appState.lastCompletedResult = rec;
+                    closeHistoryModal();
+                    navigateTo('draw');
+                    document.getElementById('draw-deck-select-box').classList.add('hidden');
+                    document.getElementById('draw-setup-box').classList.add('hidden');
+                    document.getElementById('draw-interactive-box').classList.add('hidden');
+                    document.getElementById('draw-flip-box').classList.add('hidden');
+                    renderResultInsideDrawView(rec);
+                }
+            } catch (e) {}
+        }
+
+        function closeHistoryModal() {
+            const modal = document.getElementById('history-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function clearAllHistory() {
+            localStorage.removeItem('weijingroom_vi_history');
+            openHistoryModal();
+            showToast('已清空歷史紀錄');
+        }
+
+        function copyToClipboard(text, message) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (e) {
+                showToast('複製失敗，請手動選取複製');
+            } finally {
+                document.body.removeChild(el);
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
